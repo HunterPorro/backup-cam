@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const args=['--no-sandbox','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream'];
+const a=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args});
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args});
+const cam=await a.newPage(), scr=await b.newPage();
+cam.on('console',m=>console.log('CAM',m.text().slice(0,200))); scr.on('console',m=>console.log('SCR',m.text().slice(0,200)));
+await cam.goto('http://127.0.0.1:8099/?debug=3'); await scr.goto('http://127.0.0.1:8099/?debug=3');
+await cam.click('#btn-camera'); await new Promise(r=>setTimeout(r,4000));
+const code=await cam.evaluate(()=>bcam.code);
+await scr.click('#btn-screen'); await scr.type('#join-code',code); await scr.click('#join-go');
+await new Promise(r=>setTimeout(r,10000)); await a.close(); await b.close();
