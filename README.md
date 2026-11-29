@@ -22,7 +22,7 @@ On the Screen there's a mute button (bottom left) and settings (bottom right). S
 - `?loopback=1`: a test mode where Screen uses its own camera, so you can tune sensitivity with one phone.
 
 ## Tests
-`tests/ai.mjs` runs headless Chrome with a fake camera and checks that the AI zones work. `tests/e2e.mjs` is the two-browser pairing test.
+`tests/ai.mjs` runs headless Chrome with a fake camera and checks that the AI zones work. `tests/signal.mjs` checks pairing through the PeerJS broker. `tests/e2e.mjs` is the full two-browser video test, which needs a network that allows WebRTC UDP.
 
 ## Credits
 - PeerJS (MIT)
