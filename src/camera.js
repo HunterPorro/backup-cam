@@ -51,6 +51,7 @@ function refreshStatus() {
 export async function startCamera() {
   S.role = 'camera'; leaving = false;
   show('v-camera'); keepAwake(true); setStep('camera');
+  $('#v-camera').classList.remove('is-failed'); $('#cam-stop').textContent = 'Stop';
   status('Starting the camera');
   try {
     stream = await navigator.mediaDevices.getUserMedia({
@@ -61,7 +62,10 @@ export async function startCamera() {
     log('getUserMedia failed', e.name);
     status(e.name === 'NotAllowedError'
       ? 'Camera access is off. Allow it in your browser settings, then reload.'
-      : 'No camera is available on this device.');
+      : 'This device has no camera the browser can use. Try a phone with a rear camera.');
+    // nothing to pair without a picture: drop the code and QR, leave a way back
+    $('#v-camera').classList.add('is-failed'); $('#cam-stop').textContent = 'Go back';
+    keepAwake(false);
     return;
   }
   const track = stream.getVideoTracks()[0];

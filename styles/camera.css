@@ -34,6 +34,7 @@
 .qr-hint { color: var(--text-soft); font-size: var(--fs-xs); }
 
 .cam.is-live .pair-card { display: none; }
+.cam.is-failed :is(.steps, .plate, .qr-wrap, #cam-dim, #cam-newcode, .cam-fine) { display: none; }
 .cam-live { margin: auto 0; display: grid; justify-items: center; gap: 8px; text-align: center; animation: view-in var(--t-slow) var(--ease-out) both; }
 .live-mark { width: 18px; height: 18px; border-radius: 50%; background: var(--brake); box-shadow: 0 0 0 6px rgb(224 48 30 / .22), 0 0 24px rgb(224 48 30 / .8); animation: rec 1.6s ease-in-out infinite; }
 @keyframes rec { 50% { opacity: .45; } }
