@@ -29,7 +29,7 @@
 .hg-go path { animation-delay: 520ms; }
 @keyframes paint-line { to { stroke-dashoffset: 0; } }
 
-.hero h1 { font: 800 var(--fs-xxl)/1.02 var(--font-display); letter-spacing: -.01em; max-width: 15ch; }
+.hero h1 { font: 800 var(--fs-xxl)/1.02 var(--font-display); letter-spacing: -.01em; max-width: 20ch; }
 .lede { color: var(--text-soft); font-size: var(--fs-m); max-width: 40ch; }
 
 .roles { display: grid; gap: 12px; margin-top: 4px; }
