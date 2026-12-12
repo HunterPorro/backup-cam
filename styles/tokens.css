@@ -80,4 +80,5 @@
   --text-soft: #a7adb1;
   --hairline: rgb(238 240 234 / .12);
   color-scheme: dark;
+  color: var(--text); /* re-resolve: body computed its colour from the light tokens */
 }
