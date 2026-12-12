@@ -62,8 +62,8 @@ export async function startLoopback({ exit } = {}) {
 
 /** Demo: a simulated garage scene with a scripted distance. */
 export function startDemo({ exit } = {}) {
-  setup(exit);
   S.role = 'demo'; S.code = 'demo';
+  setup(exit);
   demo = createDemoScene();
   if (!demo.stream) { toast('This browser cannot run the demo.'); leave(); return; }
   setStream(demo.stream);

@@ -74,6 +74,10 @@ function drawObjects(r) {
   ctx.textBaseline = 'middle';
   for (const o of S.ai.objects) {
     let [x, y, w, h] = o.box; if (prefs.mirror) x = 1 - x - w;
+    // keep the brackets on the picture when an object runs off its edge
+    const x0 = Math.max(0, x), y0 = Math.max(0, y);
+    w = Math.min(1, x + w) - x0; h = Math.min(1, y + h) - y0; x = x0; y = y0;
+    if (w <= 0 || h <= 0) continue;
     const X = r.x + x * r.w, Y = r.y + y * r.h, Wd = w * r.w, Ht = h * r.h;
     const col = o.zone === 'stop' ? COLORS.stop : o.zone === 'close' ? COLORS.close : o.inPath ? COLORS.go : 'rgba(255,255,255,.55)';
     // corner brackets instead of a full box: reads as "detected", stays out of the way
