@@ -38,7 +38,7 @@
 .demo-banner .chip { height: 28px; background: var(--paint-ink); color: var(--paint); box-shadow: none; }
 
 /* ---------- waiting for the camera ---------- */
-.scr-wait { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 24px; background: var(--asphalt) var(--texture);
+.scr-wait { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 24px; background-color: var(--asphalt); background-image: var(--texture);
   transition: opacity var(--t-slow) var(--ease-out), visibility var(--t-slow); }
 .scr.is-live .scr-wait { opacity: 0; visibility: hidden; pointer-events: none; }
 .wait-card { display: grid; justify-items: center; gap: 10px; text-align: center; }
@@ -158,7 +158,7 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bord
 .inset { position: absolute; z-index: 2; right: calc(12px + var(--safe-r)); top: calc(50px + var(--safe-t)); width: 112px; height: 63px; border-radius: var(--r-xs); box-shadow: 0 0 0 2px var(--asphalt); image-rendering: pixelated; opacity: .85; }
 .tapover { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; padding: var(--sp-6); background: rgb(0 0 0 / .4); animation: fade-in var(--t-med) ease both; }
 .tap-card { display: flex; align-items: center; gap: var(--sp-4); max-width: 340px; padding: var(--sp-4) var(--sp-5) var(--sp-4) var(--sp-4); border-radius: var(--r-m); text-align: left;
-  background: var(--concrete) var(--texture); box-shadow: var(--shadow-float);
+  background-color: var(--concrete); background-image: var(--texture); box-shadow: var(--shadow-float);
   color: var(--ink-soft); font-size: var(--fs-xs); line-height: 1.4; transition: transform var(--t-fast) var(--ease-out); }
 .tap-card b { display: block; color: var(--ink); font: 700 var(--fs-m)/1.25 var(--font-display); }
 .tap-ico { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--r-s); background: var(--asphalt); color: var(--paint); }

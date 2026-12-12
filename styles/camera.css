@@ -39,7 +39,7 @@
 .cam-panel {
   --text: var(--ink); --text-soft: var(--ink-soft); --text-faint: #75777c; --hairline: rgb(32 35 39 / .14);
   width: 100%; display: grid; gap: var(--sp-4); padding: var(--sp-5) var(--sp-4) var(--sp-4);
-  border-radius: var(--r-l); background: var(--concrete) var(--texture); color: var(--ink);
+  border-radius: var(--r-l); background-color: var(--concrete); background-image: var(--texture); color: var(--ink);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 1px 0 rgb(0 0 0 / .3), 0 24px 50px -20px rgb(0 0 0 / .9);
 }
 .pair-card { display: grid; justify-items: center; gap: var(--sp-4); width: 100%; }

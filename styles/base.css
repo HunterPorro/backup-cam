@@ -1,7 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
-  background: var(--concrete) var(--texture);
+  background-color: var(--concrete); background-image: var(--texture);
   color: var(--text);
   font: 500 var(--fs-m)/1.45 var(--font-body);
   -webkit-font-smoothing: antialiased;
