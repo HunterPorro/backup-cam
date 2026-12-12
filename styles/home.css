@@ -64,7 +64,7 @@
 .bay { position: relative; margin: 0; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--r-s); }
 .bay-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
 .bay .paint { fill: var(--paint); }
-.bay-num { font: 800 132px/1 var(--font-display); fill: var(--paint); opacity: .85; letter-spacing: -.02em; }
+.bay-num { font: 800 36px/1 var(--font-display); fill: var(--ink); letter-spacing: .02em; } /* stencilled on the back wall */
 .bay .kerb { fill: var(--paint); stroke: #c99400; stroke-width: 2; }
 .bay .wall { fill: #a29e96; }
 .cone rect { fill: #e8571b; } .cone-body { fill: #ff7a2b; } .cone-band { fill: none; stroke: #fff; stroke-width: 3.5; } .cone-tip { fill: #e8571b; }
@@ -160,14 +160,14 @@
   .drive-cta { justify-self: center; }
   /* leader lines from each note up to the part of the screen it describes */
   .callouts { position: absolute; left: 0; right: 0; top: 100%; margin: 0; display: block; height: 0; }
-  .callouts li { position: absolute; top: 34px; left: var(--x); transform: translateX(var(--ax)); width: 25ch; padding: 0;
+  .callouts li { position: absolute; top: 34px; left: var(--x); transform: translateX(var(--ax)); width: 22ch; padding: 0;
     text-align: center; line-height: 1.35; }
-  .callouts li:first-child { text-align: left; } .callouts li:last-child { text-align: right; }
+  .callouts li:first-child { text-align: right; } .callouts li:last-child { text-align: right; }
   .callouts li { --reach: calc(28px + 2.2cqw + (1 - var(--y)) * 44.18cqw); }
   .callouts li::before { top: auto; bottom: calc(100% + 6px); width: 1.5px; height: var(--reach); border-radius: 0; background: rgb(255 255 255 / .55); }
   .callouts li::after { content: ''; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--paint); box-shadow: 0 0 0 3px rgb(0 0 0 / .5);
     bottom: calc(100% + 6px + var(--reach) - 5px); }
-  .callouts li:first-child::before { left: 0; } .callouts li:first-child::after { left: -4.25px; }
+  .callouts li:first-child::before { left: auto; right: 0; } .callouts li:first-child::after { right: -4.25px; }
   .callouts li:nth-child(2)::before { left: 50%; } .callouts li:nth-child(2)::after { left: calc(50% - 4.25px); }
   .callouts li:last-child::before { left: auto; right: 0; } .callouts li:last-child::after { right: -4.25px; }
 
