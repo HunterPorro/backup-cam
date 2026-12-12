@@ -7,12 +7,12 @@ Two phones, one backup camera. An old phone rides on the back of the car as the 
 **Curious about the Camera side?** Preview it with a simulated feed: https://hunterporro.github.io/backup-cam/?demo=camera
 
 <p>
-  <img src="docs/screenshots/desktop-landing.png" alt="The landing page: both phones run the simulated drive side by side">
+  <img src="docs/screenshots/desktop-landing.png" alt="The landing page: a car reversing into bay 14, with the warning sign turning into a stop sign as it reaches the kerb">
 </p>
 <p>
-  <img src="docs/screenshots/phone-home.png" width="250" alt="Home screen on a phone: a live preview and the choice of Camera or Screen">
-  <img src="docs/screenshots/phone-camera-pairing.png" width="250" alt="Camera phone showing its pairing code on a licence plate, with a QR code">
-  <img src="docs/screenshots/phone-screen-live.png" width="250" alt="Screen phone during the simulated drive, with guide lines and the distance readout">
+  <img src="docs/screenshots/phone-home.png" width="250" alt="Home screen on a phone: the headline and a two-way sign to choose Camera or Screen">
+  <img src="docs/screenshots/phone-camera-pairing.png" width="250" alt="Camera phone: the viewfinder above a concrete board with the pairing code on a licence plate and a QR code">
+  <img src="docs/screenshots/phone-screen-live.png" width="250" alt="Screen phone during the simulated drive, with guide lines and the readout shown as a stop sign">
 </p>
 
 ## Using it
@@ -92,6 +92,8 @@ npm run check    # parses and links every module, catching bad imports
 Phones only allow the camera on HTTPS or localhost, so to try it on a phone, serve it over HTTPS. With one phone, add `?loopback=1` before tapping **Screen** to run its own camera through the whole pipeline.
 
 `tests/e2e/` holds browser tests that drive headless Chrome with a fake camera: `ai.mjs` checks the warning zones, `signaling.mjs` checks pairing through the broker, and `two-phones.mjs` streams video between two browsers (it needs a network that allows WebRTC over UDP). They use `puppeteer-core` with a local Chrome, set by `CHROME=/path/to/chrome`.
+
+The landing page's bay 14 animation is pure CSS. Its keyframes live in `styles/bay-keyframes.css`, generated from one timeline by `python3 tools/gen_bay.py`, so the car, the sensor arcs and the distance sign stay in step without any per-frame script. Edit the timeline there and regenerate rather than editing the CSS by hand.
 
 CI runs `npm test` and `npm run check` on every push.
 
