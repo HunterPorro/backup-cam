@@ -61,8 +61,7 @@
 @media (hover: hover) and (pointer: fine) { .demo-link:hover { text-decoration-color: currentColor; } }
 
 /* ---------- bay 14 ---------- */
-.bay { position: relative; margin: 0; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--r-s);
-  --zone: var(--go); color: var(--zone); }
+.bay { position: relative; margin: 0; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--r-s); }
 .bay-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
 .bay .paint { fill: var(--paint); }
 .bay-num { font: 800 132px/1 var(--font-display); fill: var(--paint); opacity: .85; letter-spacing: -.02em; }
@@ -75,35 +74,39 @@
 .bay-car .headlamp { fill: #fff3c4; } .bay-car .taillamp { fill: #b8261b; } .bay-car .reverse { fill: #fff; }
 .bay-car .dash-phone { fill: #9fd8ff; }
 .bay-car .cam-phone { fill: #202327; stroke: var(--paint); stroke-width: 2; } .bay-car .cam-lens { fill: #7fb3ff; }
-.bay-car, .bay-fan { will-change: transform; }
-.bay-fan { transition: opacity var(--t-med) ease; }
-.bay-arc { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; opacity: .3; }
-.bay.ping .bay-arc { animation: arc-ping 520ms var(--ease-out); }
-.bay.ping .bay-arc:nth-of-type(2) { animation-delay: 60ms; } .bay.ping .bay-arc:nth-of-type(3) { animation-delay: 120ms; }
-@keyframes arc-ping { 0% { opacity: 1; } 100% { opacity: .3; } }
-.bay[data-zone="stop"] .bay-arc { opacity: 1; }
-.bay[data-zone="off"] .bay-fan { opacity: 0; }
-.bay[data-zone="close"] { --zone: #e6a400; }
-.bay[data-zone="stop"] { --zone: var(--brake); }
+/* Still frame (reduced motion, or before it scrolls into view): 0.9 m, close.
+   The loop itself is baked into keyframes in bay-keyframes.css. */
+.bay-car, .bay-fan { transform: translateY(66.5px); }
+.bay { color: #e6a400; }
+.bay-arc { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; opacity: .55; }
+.bay.run :is(.bay-car, .bay-fan) { animation: bay-drive var(--cycle) linear infinite; }
+.bay.run { animation: bay-tint var(--cycle) linear infinite; }
+.bay.run .bay-arc { animation: bay-ping var(--cycle) linear infinite; }
+.bay.run .bay-arc:nth-of-type(3) { animation-delay: 50ms; } .bay.run .bay-arc:nth-of-type(4) { animation-delay: 100ms; }
 
 /* the readout is a road sign: a plate while it's clear or close, an octagon at STOP */
-.bay-readout {
-  position: absolute; top: var(--sp-3); right: var(--sp-3); width: 112px; height: 112px;
-  display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center;
-  background: var(--asphalt); color: #f1f1ec;
-  clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 100% 100%, 0 100%, 0 100%, 0 0);
-  transition: clip-path 260ms var(--ease-out), background-color 160ms ease, color 160ms ease;
-}
-.bay-word { font: 800 22px/1 var(--font-display); letter-spacing: .02em; color: var(--go-lit); }
-.bay-dist { font: 700 30px/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-.bay[data-zone="close"] .bay-readout { background: var(--paint); color: var(--ink); }
-.bay[data-zone="close"] .bay-word { color: var(--ink); }
-.bay[data-zone="stop"] .bay-readout { background: var(--brake); color: #fff;
-  clip-path: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
-  box-shadow: inset 0 0 0 4px #fff; }
-.bay[data-zone="stop"] .bay-word { color: #fff; font-size: 30px; letter-spacing: .04em; }
-.bay[data-zone="stop"] .bay-dist { font-size: 18px; }
-.bay[data-zone="off"] .bay-word { color: #a9abae; }
+.bay-readout { position: absolute; top: var(--sp-3); right: var(--sp-3); width: 112px; height: 112px; --tenths: 9; }
+.bay.run .bay-readout { animation: bay-count var(--cycle) linear infinite; }
+.rd { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; opacity: 0; }
+.rd-close { opacity: 1; }
+.bay.run .rd-clear { animation: bay-is-clear var(--cycle) linear infinite; }
+.bay.run .rd-close { animation: bay-is-close var(--cycle) linear infinite; }
+.bay.run .rd-stop { animation: bay-is-stop var(--cycle) linear infinite; }
+.bay.run .rd-off { animation: bay-is-off var(--cycle) linear infinite; }
+.rd-word { font: 800 22px/1 var(--font-display); letter-spacing: .02em; }
+.rd-dist { font: 700 30px/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.01em;
+  counter-reset: w calc(var(--tenths) / 10 - .5) f mod(var(--tenths), 10); }
+.rd-dist:not(.rd-dash)::before { content: counter(w) "." counter(f) " m"; }
+.rd-clear, .rd-off { background: var(--asphalt); color: #f1f1ec; }
+.rd-clear .rd-word { color: var(--go-lit); }
+.rd-off .rd-word { color: #a9abae; }
+.rd-close { background: var(--paint); color: var(--ink); }
+.rd-stop { --oct: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
+  background: #fff; color: #fff; clip-path: var(--oct); }
+.rd-stop::before { content: ''; position: absolute; inset: 4px; background: var(--brake); clip-path: var(--oct); }
+.rd-stop > * { position: relative; }
+.rd-stop .rd-word { font-size: 30px; letter-spacing: .04em; }
+.rd-stop .rd-dist { font-size: 18px; }
 
 /* ---------- from the driver's seat ---------- */
 .drive { max-width: none !important; padding: 0 !important; position: relative; background: var(--asphalt); color: #f1f1ec; }
@@ -174,6 +177,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sign, .sign-arrow, .bay-readout, .bay-fan, .frame iframe { transition: none; }
-  .bay.ping .bay-arc { animation: none; }
+  .sign, .sign-arrow, .frame iframe { transition: none; }
 }
