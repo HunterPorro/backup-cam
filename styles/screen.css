@@ -149,14 +149,20 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bord
 }
 
 .inset { position: absolute; z-index: 2; right: calc(12px + var(--safe-r)); top: calc(50px + var(--safe-t)); width: 112px; height: 63px; border-radius: 10px; box-shadow: 0 0 0 1px rgb(255 255 255 / .15); image-rendering: pixelated; opacity: .85; }
-.tapover { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; background: rgb(0 0 0 / .6); font: 700 var(--fs-l)/1.2 var(--font-display); color: #fff; }
+.tapover { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; padding: var(--sp-6); background: rgb(0 0 0 / .4); animation: fade-in var(--t-med) ease both; }
+.tap-card { display: flex; align-items: center; gap: var(--sp-4); max-width: 340px; padding: var(--sp-4) var(--sp-5) var(--sp-4) var(--sp-4); border-radius: var(--r-l); text-align: left;
+  background: var(--glass); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), var(--shadow-float);
+  color: var(--text-soft); font-size: var(--fs-xs); line-height: 1.4; transition: transform var(--t-fast) var(--ease-out); }
+.tap-card b { display: block; color: var(--text); font: 700 var(--fs-m)/1.25 var(--font-display); }
+.tap-ico { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--paint); color: var(--paint-ink); }
+.tapover:active .tap-card { transform: scale(.97); }
 
 @media (prefers-reduced-motion: reduce) {
   #remote-video, .scr-wait, .pdc, .arc, .pdc-word, .round-btn, .sheet, .seg button, .track, .track::after, .bars i { transition: none; }
-  .radar span, .pdc[data-zone="stop"] .pdc-arcs, .scrim, .calib-bar { animation: none; }
+  .radar span, .pdc[data-zone="stop"] .pdc-arcs, .scrim, .calib-bar, .tapover { animation: none; }
   .radar span { opacity: .4; transform: scale(.7); }
 }
 
 /* landing-page card preview: just the picture, the lines and the readout */
 .embed-card :is(.hud, .round-btn) { display: none; }
-.embed-card .pdc { bottom: 12px; transform: translateX(-50%) scale(.82); transform-origin: 50% 100%; }
+.embed-card .pdc { left: auto; right: 14px; bottom: 14px; transform: scale(.8); transform-origin: 100% 100%; }

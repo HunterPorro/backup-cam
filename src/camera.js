@@ -2,7 +2,7 @@
 // It opens the rear camera, registers its pairing code with the PeerJS broker,
 // and streams to whichever Screen phone connects (one at a time).
 
-import { S, log, DEBUG } from './state.js';
+import { S, log, DEBUG, params } from './state.js';
 import { $, show, toast } from './ui/dom.js';
 import { keepAwake } from './ui/wake-lock.js';
 import { newCode, isValidCode, peerIdFor, joinUrl, formatCode } from './core/pairing.js';
@@ -95,7 +95,8 @@ export function startCameraPreview() {
   if (stream) $('#local-video').srcObject = stream;
   S.code = newCode();
   renderCode();
-  status('Ready. Enter this code on the other phone.');
+  // inside the landing page it should look exactly like the real thing; opened directly, say what it is
+  status(params.has('embed') ? 'Ready. Enter this code on the other phone.' : 'Preview with a simulated camera. This code is only for show.');
 }
 
 export function stopCamera() {

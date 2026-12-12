@@ -307,7 +307,9 @@
   </aside>
 
   <canvas id="depth-inset" class="inset" width="96" height="54" hidden aria-hidden="true"></canvas>
-  <button id="tap-audio" class="tapover" type="button" hidden>Tap to turn on warning sounds</button>
+  <button id="tap-audio" class="tapover" type="button" hidden>
+    <span class="tap-card"><span class="tap-ico" aria-hidden="true"><svg class="i"><use href="#i-volume"/></svg></span><span><b>Turn on warning sounds</b>Browsers need a tap before they can beep.</span></span>
+  </button>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
