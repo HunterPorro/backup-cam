@@ -1,0 +1,14 @@
+{
+  "name": "backup-cam",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Turn two phones into a backup camera: live WebRTC video, guide lines and on-device AI proximity beeps. No install, no server.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test \"tests/unit/**/*.test.js\"",
+    "check": "node --experimental-vm-modules --no-warnings scripts/check-syntax.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
