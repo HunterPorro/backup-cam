@@ -24,7 +24,7 @@
 /* ---------- hero ---------- */
 .hero { display: grid; gap: var(--sp-6); padding-top: var(--sp-4); padding-bottom: var(--sp-10); }
 .hero-copy { display: grid; gap: var(--sp-5); align-content: start; }
-.hero h1 { font: 800 var(--fs-xxl)/.9 var(--font-display); letter-spacing: -.018em; max-width: 9.5ch; }
+.hero h1 { font: 800 var(--fs-xxl)/.9 var(--font-display); letter-spacing: -.018em; max-width: 11ch; }
 .lede { color: var(--text-soft); font-size: var(--fs-m); line-height: 1.5; max-width: 40ch; }
 
 /* the sign: two slats bolted to one post */
