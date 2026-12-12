@@ -32,7 +32,7 @@ export function aiStatusText() {
     parts.push(S.ai.depthError ? 'Depth model unavailable on this phone' : !S.ai.depthReady ? 'Loading the depth model…'
       : S.ai.depthSlow ? 'Depth model too slow here, so it is skipped' : `Depth ready (${S.ai.depthMs ?? '–'} ms)`);
   }
-  return parts.join('. ') + '.';
+  return parts.map((t) => (/[.…]$/.test(t) ? t : t + '.')).join(' ');
 }
 
 export function startAI(videoEl, { update, status } = {}) {

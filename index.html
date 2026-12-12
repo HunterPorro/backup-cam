@@ -39,9 +39,9 @@
   <section class="hero" aria-labelledby="hero-title">
     <svg class="hero-guides" viewBox="0 0 400 220" aria-hidden="true">
       <!-- the three guide-line bands, drawn in once on load -->
-      <g class="hg hg-go"><path d="M141 20 Q 136 64 126 96"/><path d="M259 20 Q 264 64 274 96"/><path d="M126 96 Q 200 104 274 96"/></g>
-      <g class="hg hg-near"><path d="M126 96 Q 114 132 98 158"/><path d="M274 96 Q 286 132 302 158"/><path d="M98 158 Q 200 170 302 158"/></g>
-      <g class="hg hg-stop"><path d="M98 158 Q 84 186 66 212"/><path d="M302 158 Q 316 186 334 212"/><path d="M66 212 Q 200 226 334 212"/></g>
+      <g class="hg hg-go"><path pathLength="1" d="M141 20 Q 136 64 126 96"/><path pathLength="1" d="M259 20 Q 264 64 274 96"/><path pathLength="1" d="M126 96 Q 200 104 274 96"/></g>
+      <g class="hg hg-near"><path pathLength="1" d="M126 96 Q 114 132 98 158"/><path pathLength="1" d="M274 96 Q 286 132 302 158"/><path pathLength="1" d="M98 158 Q 200 170 302 158"/></g>
+      <g class="hg hg-stop"><path pathLength="1" d="M98 158 Q 84 186 66 212"/><path pathLength="1" d="M302 158 Q 316 186 334 212"/><path pathLength="1" d="M66 212 Q 200 226 334 212"/></g>
     </svg>
     <h1 id="hero-title">Your old phone is now a backup camera.</h1>
     <p class="lede">Mount one phone on the back of the car and watch from the other. Guide lines and beeps warn you as you get close. It all runs in the browser, so there's nothing to install.</p>
@@ -150,6 +150,7 @@
 <!-- ============================== SCREEN ============================== -->
 <section id="v-screen" class="view scr dark" data-view aria-label="Backup camera view">
   <div id="stage">
+    <video id="remote-ambient" playsinline muted autoplay aria-hidden="true"></video>
     <video id="remote-video" playsinline muted autoplay></video>
     <canvas id="overlay" aria-hidden="true"></canvas>
   </div>

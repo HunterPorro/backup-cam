@@ -19,6 +19,13 @@ import { msg } from './core/protocol.js';
 import { createDemoScene } from './demo/scene.js';
 
 const video = $('#remote-video');
+const ambient = $('#remote-ambient');
+
+/** The picture, plus a blurred copy that fills the letterbox when the shapes don't match. */
+function setStream(stream) {
+  video.srcObject = stream; ambient.srcObject = stream;
+  video.play().catch(() => {}); ambient.play().catch(() => {});
+}
 const view = $('#v-screen');
 const zoneFilter = new ZoneFilter();
 const night = new NightDetector();
@@ -35,7 +42,7 @@ export function startScreen(code, { exit } = {}) {
   showWait(LINK.BROKER);
   link = new ScreenLink(code);
   link.addEventListener('state', (e) => onLinkState(e.detail));
-  link.addEventListener('stream', (e) => { video.srcObject = e.detail; video.play().catch(() => {}); });
+  link.addEventListener('stream', (e) => setStream(e.detail));
   link.addEventListener('message', (e) => onCameraMessage(e.detail));
   link.start();
   startStats();
@@ -47,7 +54,7 @@ export async function startLoopback({ exit } = {}) {
   setup(exit);
   S.role = 'screen'; S.code = 'loopback';
   const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
-  video.srcObject = s; video.play().catch(() => {});
+  setStream(s);
   setLive(true);
   setLinkChip({ bars: 4, label: 'Test mode', tone: 'warn' });
   startAI(video, { update: onAiUpdate, status: renderAiStatus });
@@ -59,7 +66,7 @@ export function startDemo({ exit } = {}) {
   S.role = 'demo'; S.code = 'demo';
   demo = createDemoScene();
   if (!demo.stream) { toast('This browser cannot run the demo.'); leave(); return; }
-  video.srcObject = demo.stream; video.play().catch(() => {});
+  setStream(demo.stream);
   $('#demo-banner').hidden = false;
   setLive(true);
   setLinkChip({ bars: 4, label: 'Simulated', tone: 'good' });
@@ -241,7 +248,9 @@ function renderSens() {
 }
 
 function renderAiStatus(progressText) {
-  $('#mode-help').textContent = progressText || aiStatusText();
+  $('#mode-help').textContent = S.role === 'demo'
+    ? 'In the demo, warnings follow the simulated distance, so no models are loaded.'
+    : progressText || aiStatusText();
 }
 
 function renderDiag() {
@@ -273,7 +282,7 @@ function wireUi() {
   $('#scrim').addEventListener('click', () => openSheet(false));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') openSheet(false); });
 
-  segmented($('#opt-mode'), prefs.mode, (v) => { prefs.mode = v; savePrefs(); syncModels(); if (v === 'off') setZone('off', 0); renderAiStatus(); });
+  segmented($('#opt-mode'), prefs.mode, (v) => { prefs.mode = v; savePrefs(); if (S.role !== 'demo') syncModels(); if (v === 'off') setZone('off', 0); renderAiStatus(); });
   segmented($('#opt-night'), prefs.night, (v) => { prefs.night = v; savePrefs(); });
   const bindToggle = (id, key, after) => $(id).addEventListener('change', (e) => { prefs[key] = e.target.checked; savePrefs(); applyPrefs(); after?.(); });
   bindToggle('#opt-guides', 'guides'); bindToggle('#opt-mirror', 'mirror'); bindToggle('#opt-boxes', 'boxes'); bindToggle('#opt-haptics', 'haptics');
@@ -299,7 +308,7 @@ export function leave({ toJoin = false } = {}) {
   clearInterval(statsTimer); clearInterval(demoTimer);
   demo?.stop(); demo = null;
   video.srcObject?.getTracks?.().forEach((t) => t.stop());
-  video.srcObject = null; video.style.filter = '';
+  video.srcObject = null; ambient.srcObject = null; video.style.filter = '';
   $('#demo-banner').hidden = true; $('#batt-chip').hidden = true; $('#torch-btn').hidden = true; $('#night-chip').hidden = true;
   view.classList.remove('calibrating'); $('#calib-bar').hidden = true; setCalibrating(false);
   setLive(false); setWarning({ zone: 'off', closeness: 0 });

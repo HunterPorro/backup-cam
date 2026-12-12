@@ -23,7 +23,7 @@
 .hg-near path { stroke: var(--paint); }
 .hg-stop path { stroke: var(--brake); }
 /* one orchestrated moment: the guide lines paint themselves in from the bumper outward */
-.hg path { stroke-dasharray: 160; stroke-dashoffset: 160; animation: paint-line 700ms var(--ease-out) forwards; }
+.hg path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: paint-line 700ms var(--ease-out) forwards; }
 .hg-stop path { animation-delay: 120ms; }
 .hg-near path { animation-delay: 320ms; }
 .hg-go path { animation-delay: 520ms; }

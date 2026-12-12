@@ -1,5 +1,6 @@
 /* Screen phone: video first, everything else is a quiet layer on top. */
 #stage { position: absolute; inset: 0; background: #000; }
+#remote-ambient { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); filter: blur(28px) brightness(.4) saturate(1.1); pointer-events: none; }
 #remote-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: filter 600ms ease; }
 #remote-video.mirror { transform: scaleX(-1); }
 #overlay { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; pointer-events: none; }
