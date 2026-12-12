@@ -4,12 +4,15 @@ Two phones, one backup camera. An old phone rides on the back of the car as the 
 
 **Open it:** https://hunterporro.github.io/backup-cam/
 **Only have one phone?** Watch the simulated drive: https://hunterporro.github.io/backup-cam/?demo
+**Curious about the Camera side?** Preview it with a simulated feed: https://hunterporro.github.io/backup-cam/?demo=camera
 
 <p>
-  <img src="docs/screenshots/1-home.png" width="200" alt="Home screen: pick Camera or Screen">
-  <img src="docs/screenshots/2-enter-code.png" width="200" alt="Entering the pairing code on a licence plate">
-  <img src="docs/screenshots/3-demo-stop.png" width="200" alt="Screen view in the demo: a cone inside the red band, STOP warning">
-  <img src="docs/screenshots/4-settings.png" width="200" alt="Settings sheet">
+  <img src="docs/screenshots/desktop-landing.png" alt="The landing page: both phones run the simulated drive side by side">
+</p>
+<p>
+  <img src="docs/screenshots/phone-home.png" width="250" alt="Home screen on a phone: a live preview and the choice of Camera or Screen">
+  <img src="docs/screenshots/phone-camera-pairing.png" width="250" alt="Camera phone showing its pairing code on a licence plate, with a QR code">
+  <img src="docs/screenshots/phone-screen-live.png" width="250" alt="Screen phone during the simulated drive, with guide lines and the distance readout">
 </p>
 
 ## Using it
