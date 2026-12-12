@@ -73,7 +73,13 @@
 
 /* no camera: say why and offer the way back, nothing else */
 .cam.is-failed :is(.steps, .finder-c, .finder-hint, .plate, .qr-wrap, #cam-dim, #cam-newcode, .cam-fine) { display: none; }
-.cam.is-failed .cam-shade { background: radial-gradient(ellipse at 50% 30%, #1b1e22, #000 70%); }
+.cam.is-failed .cam-shade { background: radial-gradient(ellipse at 50% 40%, var(--graphite-2), #000 70%); }
+.finder-error { display: none; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: var(--raised); box-shadow: inset 0 0 0 1px var(--stroke); color: var(--text-soft); }
+.finder-error .i { width: 40px; height: 40px; stroke-width: 1.5; }
+.cam.is-failed .finder-error { display: grid; }
+.cam.is-failed .cam-controls { justify-content: center; }
+.cam.is-failed .ctl-stop { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--sp-6); border-radius: var(--r-pill); background: var(--control); color: var(--text); font-size: var(--fs-s); }
+.cam.is-failed .ctl-stop .ctl-ico { display: none; }
 
 .dim { position: absolute; inset: 0; z-index: 5; background: #000; color: #3c4146; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding-bottom: calc(40px + var(--safe-b)); font-size: var(--fs-xs); }
 .dim-dot { width: 8px; height: 8px; border-radius: 50%; background: #5a1a14; animation: rec 2.4s ease-in-out infinite; }
