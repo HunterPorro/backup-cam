@@ -1,5 +1,6 @@
 /* Screen phone: video first, everything else is a quiet layer on top. */
-#stage { position: absolute; inset: 0; background: #000; }
+.scr { background: #000; }
+#stage { position: absolute; inset: 0; }
 #remote-ambient { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); filter: blur(28px) brightness(.4) saturate(1.1); pointer-events: none; }
 #remote-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: filter 600ms ease; }
 #remote-video.mirror { transform: scaleX(-1); }
@@ -166,3 +167,15 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bord
 /* landing-page card preview: just the picture, the lines and the readout */
 .embed-card :is(.hud, .round-btn) { display: none; }
 .embed-card .pdc { left: auto; right: 14px; bottom: 14px; transform: scale(.8); transform-origin: 100% 100%; }
+
+/* portrait (phone in a holder, or in the hand): the picture becomes a card under
+   the status bar and the parking-sensor readout gets the room below it.
+   Landscape on the dash keeps the full-screen picture. */
+@media (orientation: portrait) {
+  #stage { inset: auto var(--sp-2); top: calc(var(--safe-t) + 56px); aspect-ratio: 16 / 9; border-radius: var(--r-l); overflow: hidden; background: #000;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 60px -30px rgb(0 0 0 / .9); }
+  .demo-banner { top: auto; bottom: calc(var(--safe-b) + 92px); }
+  .pdc { bottom: max(calc(var(--safe-b) + 150px), calc((100% - 56px - var(--safe-t) - (100vw - 16px) * .5625) / 2 - 64px)); transform: translateX(-50%) scale(1.3); transform-origin: 50% 100%; }
+  .inset { top: calc(var(--safe-t) + 66px); right: calc(var(--sp-2) + 10px); }
+  .embed-card #stage { inset: 0; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+}
