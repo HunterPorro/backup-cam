@@ -19,6 +19,8 @@
 <link rel="preload" href="assets/fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>Backup Cam</title>
+<!-- the landing page paints before any script loads; a link that opens straight into a phone view hides it until the app takes over -->
+<script>if (/[?&]demo|#join=/.test(location.search + location.hash)) document.documentElement.classList.add('deep-link');</script>
 <link rel="stylesheet" href="styles/tokens.css">
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/home.css">
@@ -49,7 +51,7 @@
 </svg>
 
 <!-- ============================== HOME ============================== -->
-<main id="v-home" class="view home" data-view>
+<main id="v-home" class="view home active" data-view>
   <header class="home-bar">
     <span class="brand"><img class="brand-mark" src="assets/icon.svg" alt="" width="32" height="32">Backup Cam</span>
     <a class="home-link" href="https://github.com/HunterPorro/backup-cam" rel="noopener">

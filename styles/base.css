@@ -24,6 +24,7 @@ svg { display: block; }
 
 .view { display: none; min-height: 100%; }
 .view.active { display: flex; }
+html.deep-link:not([data-view]) #v-home { display: none; }
 .view.dark { position: fixed; inset: 0; overflow: hidden; }
 
 /* view change: a short cross-fade so swapping roles doesn't feel like a jump cut */

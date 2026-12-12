@@ -8,7 +8,8 @@ export function show(id) {
   for (const v of $$('[data-view]')) {
     const on = v.id === id;
     v.classList.toggle('active', on);
-    if (on) { v.classList.remove('entering'); void v.offsetWidth; v.classList.add('entering'); }
+    // the landing page is already painted by the HTML, so don't replay its entrance
+    if (on && !(current === null && id === 'v-home')) { v.classList.remove('entering'); void v.offsetWidth; v.classList.add('entering'); }
   }
   current = id;
   document.documentElement.dataset.view = id;

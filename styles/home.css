@@ -85,7 +85,7 @@
 .bay.run .bay-arc:nth-of-type(3) { animation-delay: 50ms; } .bay.run .bay-arc:nth-of-type(4) { animation-delay: 100ms; }
 
 /* the readout is a road sign: a plate while it's clear or close, an octagon at STOP */
-.bay-readout { position: absolute; top: var(--sp-3); right: var(--sp-3); width: 112px; height: 112px; --tenths: 9; }
+.bay-readout { position: absolute; top: 10px; right: 10px; width: 96px; height: 96px; --tenths: 9; }
 .bay.run .bay-readout { animation: bay-count var(--cycle) linear infinite; }
 .rd { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; opacity: 0; }
 .rd-close { opacity: 1; }
@@ -153,7 +153,7 @@
   .hero h1 { font-size: clamp(64px, 6.4vw, 92px); max-width: 10ch; }
   .lede { font-size: var(--fs-l); line-height: 1.45; }
   .bay { aspect-ratio: 420 / 600; margin-top: calc(-1 * var(--sp-8)); }
-  .bay-readout { top: var(--sp-5); right: var(--sp-5); width: 128px; height: 128px; }
+  .bay-readout { top: 14px; right: 10px; width: 112px; height: 112px; }
 
   .drive-inner { justify-items: start; grid-template-columns: 1fr; padding-block: var(--sp-16) 72px; }
   .drive-stage { justify-self: center; margin-bottom: 120px; }
