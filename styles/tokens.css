@@ -1,0 +1,83 @@
+/* Backup Cam design tokens.
+   The palette comes from parking garages and road paint: poured concrete,
+   asphalt, traffic-yellow line paint, brake-light red, and the navy ink of a
+   licence plate. */
+
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(../assets/fonts/barlow-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(../assets/fonts/barlow-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(../assets/fonts/barlow-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 700; font-display: swap; src: url(../assets/fonts/barlow-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Semi Condensed'; font-weight: 600; font-display: swap; src: url(../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Semi Condensed'; font-weight: 700; font-display: swap; src: url(../assets/fonts/barlow-semi-condensed-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Semi Condensed'; font-weight: 800; font-display: swap; src: url(../assets/fonts/barlow-semi-condensed-latin-800-normal.woff2) format('woff2'); }
+
+:root {
+  /* palette */
+  --concrete: #d8dad3;
+  --concrete-hi: #e7e8e2;
+  --concrete-lo: #c4c7be;
+  --asphalt: #23272a;
+  --asphalt-hi: #30353a;
+  --asphalt-lo: #1a1d20;
+  --ink: #1c2023;
+  --ink-soft: #4a5056;
+  --paint: #f5b700;     /* traffic yellow */
+  --paint-ink: #2a2000;
+  --brake: #e0301e;
+  --go: #1fa35b;
+  --plate: #f4f3ee;
+  --plate-ink: #1d3557;
+  --line-white: #f3f2ec;
+
+  /* surfaces for the current scheme (light by default) */
+  --bg: var(--concrete);
+  --surface: var(--concrete-hi);
+  --surface-sunk: var(--concrete-lo);
+  --text: var(--ink);
+  --text-soft: var(--ink-soft);
+  --hairline: rgb(28 32 35 / .14);
+
+  /* type */
+  --font-body: Barlow, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Barlow Semi Condensed', Barlow, system-ui, sans-serif;
+  --fs-xs: 13px; --fs-s: 15px; --fs-m: 17px; --fs-l: 22px; --fs-xl: 30px; --fs-xxl: 42px; --fs-plate: 56px;
+
+  /* shape */
+  --r-s: 10px; --r-m: 16px; --r-l: 24px; --r-pill: 999px;
+  --shadow-raise: 0 1px 0 rgb(255 255 255 / .55) inset, 0 1px 2px rgb(20 24 28 / .12), 0 6px 18px -8px rgb(20 24 28 / .28);
+  --shadow-float: 0 1px 1px rgb(0 0 0 / .2), 0 12px 32px -12px rgb(0 0 0 / .55);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --t-fast: 140ms; --t-med: 220ms; --t-slow: 320ms;
+
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d2124;
+    --surface: var(--asphalt-hi);
+    --surface-sunk: var(--asphalt-lo);
+    --text: #e9eae5;
+    --text-soft: #a3a9ad;
+    --hairline: rgb(233 234 229 / .12);
+    --shadow-raise: 0 1px 0 rgb(255 255 255 / .06) inset, 0 1px 2px rgb(0 0 0 / .4), 0 8px 22px -10px rgb(0 0 0 / .7);
+  }
+}
+
+/* Camera and Screen are always dark: they're looked at in a car, often at night. */
+.dark {
+  --bg: #0f1113;
+  --surface: rgb(29 33 36 / .92);
+  --surface-sunk: #15181a;
+  --text: #eef0ea;
+  --text-soft: #a7adb1;
+  --hairline: rgb(238 240 234 / .12);
+  color-scheme: dark;
+}

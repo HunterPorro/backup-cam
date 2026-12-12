@@ -1,0 +1,67 @@
+/* Home: light concrete, like the wall of a parking garage. */
+.home, .join {
+  flex-direction: column; gap: 20px;
+  max-width: 520px; margin: 0 auto;
+  padding: calc(14px + var(--safe-t)) 20px calc(24px + var(--safe-b));
+}
+.home-bar { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 44px; }
+.join .home-bar { grid-template-columns: 44px 1fr 44px; justify-items: center; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 var(--fs-l)/1 var(--font-display); letter-spacing: .01em; }
+.gear-r {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px;
+  background: var(--asphalt); color: var(--paint);
+  font: 800 19px/1 var(--font-display);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--asphalt);
+}
+.home-link { color: var(--text-soft); font-size: var(--fs-s); font-weight: 600; text-decoration: none; padding: 10px 4px; }
+.home-link:hover { color: var(--text); }
+
+.hero { display: grid; gap: 14px; padding-top: 4px; }
+.hero-guides { width: 100%; max-width: 360px; height: auto; margin: 0 auto -8px; overflow: visible; }
+.hg path { fill: none; stroke-width: 7; stroke-linecap: round; }
+.hg-go path { stroke: var(--go); }
+.hg-near path { stroke: var(--paint); }
+.hg-stop path { stroke: var(--brake); }
+/* one orchestrated moment: the guide lines paint themselves in from the bumper outward */
+.hg path { stroke-dasharray: 160; stroke-dashoffset: 160; animation: paint-line 700ms var(--ease-out) forwards; }
+.hg-stop path { animation-delay: 120ms; }
+.hg-near path { animation-delay: 320ms; }
+.hg-go path { animation-delay: 520ms; }
+@keyframes paint-line { to { stroke-dashoffset: 0; } }
+
+.hero h1 { font: 800 var(--fs-xxl)/1.02 var(--font-display); letter-spacing: -.01em; max-width: 15ch; }
+.lede { color: var(--text-soft); font-size: var(--fs-m); max-width: 40ch; }
+
+.roles { display: grid; gap: 12px; margin-top: 4px; }
+.role {
+  display: grid; grid-template-columns: 64px 1fr 20px; align-items: center; gap: 16px;
+  padding: 12px 18px 12px 12px; border-radius: var(--r-l); text-align: left;
+  background: var(--surface); box-shadow: var(--shadow-raise);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.role:active { transform: scale(.98); }
+.role-tile { display: grid; place-items: center; width: 64px; height: 64px; border-radius: calc(var(--r-l) - 12px); }
+.role-tile svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tile-paint { background: var(--paint); color: var(--paint-ink);
+  /* diagonal hazard paint */
+  background-image: repeating-linear-gradient(-45deg, rgb(0 0 0 / .07) 0 6px, transparent 6px 12px); }
+.tile-asphalt { background: var(--asphalt); color: var(--line-white); }
+.role-text { display: grid; gap: 2px; }
+.role-title { font: 700 var(--fs-xl)/1.05 var(--font-display); }
+.role-hint { color: var(--text-soft); font-size: var(--fs-s); }
+.role-chev { width: 16px; height: 16px; fill: none; stroke: var(--text-soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--t-fast) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .role:hover .role-chev { transform: translateX(3px); } }
+
+.demo-link {
+  justify-self: start; display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 2px; color: var(--text); font-weight: 600; font-size: var(--fs-s);
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--paint);
+}
+.demo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brake); box-shadow: 0 0 0 3px rgb(224 48 30 / .2); }
+.home-fine { margin-top: auto; }
+
+@media (min-height: 760px) { .hero { padding-top: 18px; } }
+@media (prefers-reduced-motion: reduce) {
+  .hg path { animation: none; stroke-dashoffset: 0; }
+  .role, .role-chev { transition: none; }
+}
