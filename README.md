@@ -1,32 +1,102 @@
 # Backup Cam
 
-Turn any two phones into a backup camera. The old phone rides on the back of the car as the **Camera**, and your main phone up front is the **Screen**. No app install, no wiring: it all runs in Safari or Chrome.
+Two phones, one backup camera. An old phone rides on the back of the car as the **Camera**; the phone up front is the **Screen**. You get live video, guide lines, and beeps that speed up as something gets close. It runs in Safari or Chrome, so there's nothing to install and no server of mine in the loop.
 
 **Open it:** https://hunterporro.github.io/backup-cam/
+**Only have one phone?** Watch the simulated drive: https://hunterporro.github.io/backup-cam/?demo
 
-## Use it
-1. On the old phone, open the link and tap **Camera**. Allow camera access. It shows a 6-digit code and a QR.
+<p>
+  <img src="docs/screenshots/1-home.png" width="200" alt="Home screen: pick Camera or Screen">
+  <img src="docs/screenshots/2-enter-code.png" width="200" alt="Entering the pairing code on a licence plate">
+  <img src="docs/screenshots/3-demo-stop.png" width="200" alt="Screen view in the demo: a cone inside the red band, STOP warning">
+  <img src="docs/screenshots/4-settings.png" width="200" alt="Settings sheet">
+</p>
+
+## Using it
+
+1. On the old phone, open the link and tap **Camera**. It shows a six-digit code on a licence plate, plus a QR code.
 2. Mount it on the rear window or bumper, facing back.
-3. On your main phone, open the link, tap **Screen**, and type the code. You can also scan the QR with the iPhone Camera app.
-4. Keep both screens on. For the lowest lag, put the Camera phone on your main phone's hotspot so the video goes straight between the two phones.
+3. On your main phone, tap **Screen** and type the code, or scan the QR with the camera app. It connects as soon as the sixth digit goes in.
+4. Keep both screens on. For the lowest lag, put the Camera phone on your main phone's hotspot so the video goes straight between them.
 
-On the Screen there's a mute button (bottom left) and settings (bottom right). Settings cover guide lines, mirroring, object boxes, where warnings come from, and sensitivity.
+On the Screen, the bottom-left button mutes the beeps and the bottom-right one opens settings: where warnings come from, how early to warn, night view, mirroring, and dragging the guide lines to fit your car.
+
+**The distance is an estimate from one camera picture, not a measurement.** There's no LiDAR or ultrasonic sensor here. Check your mirrors.
+
+## What's in it
+
+- **Pairing that catches typos.** The sixth digit is a Luhn check digit, so a mistyped code is flagged before anything goes over the network.
+- **A link that heals itself.** The Screen reconnects with backoff if the broker drops, the peer connection fails, or frames stop arriving, and it says which of those is happening.
+- **Two ways of judging distance.** An object detector names things (people, cars, bikes); a depth model sees things it can't name, like walls and poles. The more cautious of the two wins.
+- **Guide lines that mean something.** At standard sensitivity, a warning fires when an object's base crosses into the yellow or red band you see on screen.
+- **Beeps and haptics like a parking sensor.** Slow pulses at CLOSE, faster as it nears, a solid tone at STOP, a buzz when the zone gets worse.
+- **Night view.** Dark scenes are detected from the picture's brightness and lifted, with hysteresis so it doesn't flicker at dusk.
+- **Link quality you can read.** Bars, lag, frame rate, packet loss, and whether video goes direct or through a relay.
+- **Camera phone extras.** Torch control from the Screen, the Camera's battery level shown up front, a dim mode to save its battery, and a wake lock on both sides.
+- **Fast repeat visits.** A service worker caches the app; the AI models download only when the Screen first needs them.
 
 ## How it works
-- **Video:** WebRTC peer-to-peer using the rear camera (`facingMode: environment`). Signaling goes through the free PeerJS cloud broker, so I run no server. It reconnects by itself if the link drops (ICE failure, broker drop, stalled video watchdog, or a Camera page reload).
-- **Proximity warning:** runs on the Screen phone.
-  - *Objects:* COCO-SSD lite (TF.js, WebGL) finds people, cars, bikes and so on. It scores how big each one is and how low it reaches inside the guide-line corridor.
-  - *Depth AI:* Depth Anything V2 small (ONNX through transformers.js, WebGPU or WASM, in a worker). It compares how near the corridor looks against the ground just behind the bumper, which catches walls and poles the detector can't name.
-  - The more cautious of the two wins. Zones are **CLEAR / CLOSE / STOP**. Beeps speed up as things get closer and turn solid at STOP.
-  - **It's an estimate from the picture, not a measurement.** There's no LiDAR, so always check your mirrors.
-- `?loopback=1`: a test mode where Screen uses its own camera, so you can tune sensitivity with one phone.
 
-## Tests
-`tests/ai.mjs` runs headless Chrome with a fake camera and checks that the AI zones work. `tests/signal.mjs` checks pairing through the PeerJS broker. `tests/e2e.mjs` is the full two-browser video test, which needs a network that allows WebRTC UDP.
+```
+ Camera phone                                   Screen phone
+ ┌──────────────────────┐   PeerJS broker   ┌───────────────────────────────┐
+ │ getUserMedia (rear)  │◄── signalling ───►│ ScreenLink (state machine)    │
+ │ RTCPeerConnection ───┼──── video (P2P) ──┼─► <video> ─┬─► overlay canvas │
+ │ data channel  ◄──────┼── hello/status/ ──┼──►         │   guide lines,   │
+ │  torch, battery      │   ping/torch      │            │   brackets       │
+ └──────────────────────┘                   │            ├─► COCO-SSD lite  │
+                                            │            ├─► depth worker   │
+                                            │            ▼                  │
+                                            │   fuse → ZoneFilter → beeps   │
+                                            └───────────────────────────────┘
+```
+
+- **Video** is WebRTC peer to peer. The free PeerJS cloud broker only introduces the two phones. The sender is tuned for motion: a 2.5 Mbps cap, and frame rate kept over resolution when the network struggles.
+- **Objects:** COCO-SSD lite on TF.js (WebGL), about nine times a second. Each box is scored mainly by where it meets the ground relative to the guide lines, then by size, and discounted if it's outside the path.
+- **Depth:** Depth Anything V2 small through transformers.js in a module worker, on WebGPU with a WASM fallback. It compares how near the path looks with the ground just behind the bumper. If it's too slow on a phone, it's skipped and the settings say so.
+- **Zones** go CLEAR → CLOSE → STOP. They get worse at once and ease off only after 700 ms of calm, so a single noisy frame can't silence a warning.
+
+## Code layout
+
+```
+src/
+  core/       pure logic, no DOM: pairing codes, message protocol, guide-line
+              geometry, scoring and zone filter, beep cadence, link quality,
+              night detection. All of it has unit tests.
+  net/        ScreenLink (connect, retry, heartbeat) and getStats parsing
+  ai/         lazy model loading, detection and depth loops, depth worker
+  ui/         DOM helpers, the plate input, overlay canvas, audio, wake lock
+  demo/       the simulated garage, drawn on a canvas and streamed like a camera
+  camera.js   the Camera phone
+  screen.js   the Screen phone
+  main.js     routing between home, camera, join, screen and demo
+styles/       tokens, base, and one file per view
+vendor/       PeerJS, QR generator, TF.js, COCO-SSD and its weights
+```
+
+It's a static site with no build step: native ES modules, served as they are by GitHub Pages.
+
+## Developing
+
+Needs Node 20 or newer. There are no npm packages to install.
+
+```sh
+npm start        # serves the app at http://localhost:8099
+npm test         # unit tests for src/core
+npm run check    # parses and links every module, catching bad imports
+```
+
+Phones only allow the camera on HTTPS or localhost, so to try it on a phone, serve it over HTTPS. With one phone, add `?loopback=1` before tapping **Screen** to run its own camera through the whole pipeline.
+
+`tests/e2e/` holds browser tests that drive headless Chrome with a fake camera: `ai.mjs` checks the warning zones, `signaling.mjs` checks pairing through the broker, and `two-phones.mjs` streams video between two browsers (it needs a network that allows WebRTC over UDP). They use `puppeteer-core` with a local Chrome, set by `CHROME=/path/to/chrome`.
+
+CI runs `npm test` and `npm run check` on every push.
 
 ## Credits
-- PeerJS (MIT)
-- qrcode-generator (MIT)
-- TensorFlow.js and COCO-SSD (Apache-2.0)
-- transformers.js (Apache-2.0)
-- Depth Anything V2 small (Apache-2.0)
+
+- [PeerJS](https://peerjs.com) (MIT)
+- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT)
+- [TensorFlow.js](https://www.tensorflow.org/js) and COCO-SSD (Apache-2.0)
+- [transformers.js](https://github.com/huggingface/transformers.js) (Apache-2.0)
+- [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) small (Apache-2.0)
+- [Barlow](https://github.com/jpt/barlow) typeface (SIL Open Font License, see `assets/fonts/OFL.txt`)
