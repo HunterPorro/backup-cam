@@ -2,116 +2,270 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#0b0d10">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d8dad3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d2124" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Turn two phones into a backup camera. Live video between the phones, guide lines, and on-device AI that beeps as you get close. Runs in the browser.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Backup Cam">
+<meta property="og:title" content="Backup Cam">
+<meta property="og:description" content="Your old phone is now a backup camera. No app, no wiring.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="preload" href="assets/fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>Backup Cam</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/home.css">
+<link rel="stylesheet" href="styles/camera.css">
+<link rel="stylesheet" href="styles/join.css">
+<link rel="stylesheet" href="styles/screen.css">
 </head>
 <body>
 
-<!-- HOME -->
-<section id="v-home" class="view active">
-  <div class="home-wrap">
-    <div class="brand"><span class="dot"></span> Backup Cam</div>
-    <p class="sub">Turn any two phones into a backup camera.</p>
-    <button class="big" id="btn-camera">
-      <span class="big-title">Camera</span>
-      <span class="big-hint">This phone goes on the back of the car</span>
-    </button>
-    <button class="big alt" id="btn-screen">
-      <span class="big-title">Screen</span>
-      <span class="big-hint">This phone stays up front with you</span>
-    </button>
-    <p class="fine">Distance warnings are an AI estimate, not a measurement. Always check your mirrors.</p>
-  </div>
-</section>
+<!-- ============================== HOME ============================== -->
+<main id="v-home" class="view home" data-view>
+  <header class="home-bar">
+    <span class="brand"><span class="gear-r" aria-hidden="true">R</span>Backup Cam</span>
+    <a class="home-link" href="https://github.com/HunterPorro/backup-cam" rel="noopener">Source</a>
+  </header>
 
-<!-- CAMERA -->
-<section id="v-camera" class="view">
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="hero-guides" viewBox="0 0 400 220" aria-hidden="true">
+      <!-- the three guide-line bands, drawn in once on load -->
+      <g class="hg hg-go"><path d="M141 20 Q 136 64 126 96"/><path d="M259 20 Q 264 64 274 96"/><path d="M126 96 Q 200 104 274 96"/></g>
+      <g class="hg hg-near"><path d="M126 96 Q 114 132 98 158"/><path d="M274 96 Q 286 132 302 158"/><path d="M98 158 Q 200 170 302 158"/></g>
+      <g class="hg hg-stop"><path d="M98 158 Q 84 186 66 212"/><path d="M302 158 Q 316 186 334 212"/><path d="M66 212 Q 200 226 334 212"/></g>
+    </svg>
+    <h1 id="hero-title">Your old phone is now a backup camera.</h1>
+    <p class="lede">Mount one phone on the back of the car and watch from the other. Guide lines and beeps warn you as you get close. It all runs in the browser, so there's nothing to install.</p>
+  </section>
+
+  <nav class="roles" aria-label="Choose what this phone does">
+    <button class="role" id="btn-camera" type="button">
+      <span class="role-tile tile-paint" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><rect x="13" y="6" width="14" height="24" rx="3"/><circle cx="20" cy="12" r="2.6"/><path d="M6 34h28"/></svg>
+      </span>
+      <span class="role-text">
+        <span class="role-title">Camera</span>
+        <span class="role-hint">This phone rides on the back of the car</span>
+      </span>
+      <svg class="role-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+    </button>
+    <button class="role" id="btn-screen" type="button">
+      <span class="role-tile tile-asphalt" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><rect x="7" y="11" width="26" height="17" rx="3"/><path d="M12 25l4-7M28 25l-4-7M14 21h12"/></svg>
+      </span>
+      <span class="role-text">
+        <span class="role-title">Screen</span>
+        <span class="role-hint">This phone stays up front with you</span>
+      </span>
+      <svg class="role-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+    </button>
+  </nav>
+
+  <button class="demo-link" id="btn-demo" type="button">
+    <span class="demo-dot" aria-hidden="true"></span>
+    Only have one phone? Watch a simulated drive
+  </button>
+
+  <p class="fine home-fine">Distance warnings are estimated from the picture, not measured. Always check your mirrors.</p>
+</main>
+
+<!-- ============================== CAMERA ============================== -->
+<section id="v-camera" class="view cam dark" data-view aria-label="Camera phone">
   <video id="local-video" playsinline muted autoplay></video>
-  <div class="cam-panel">
-    <div class="cam-status" id="cam-status">Starting camera…</div>
-    <div class="pair-box" id="pair-box">
-      <div class="pair-label">Pairing code</div>
-      <div class="pair-code" id="pair-code">······</div>
-      <div id="qr" class="qr"></div>
-      <div class="pair-hint">On the Screen phone, tap <b>Screen</b> and enter the code, or scan the QR with the iPhone Camera app.</div>
+  <div class="cam-shade" aria-hidden="true"></div>
+
+  <div class="cam-layout">
+    <ol class="steps" id="cam-steps" aria-label="Pairing progress">
+      <li data-step="camera"><span class="step-dot"></span>Camera on</li>
+      <li data-step="paired"><span class="step-dot"></span>Screen joined</li>
+      <li data-step="live"><span class="step-dot"></span>Video live</li>
+    </ol>
+
+    <div class="pair-card" id="pair-card">
+      <p class="pair-lede" id="cam-status" role="status">Starting the camera</p>
+      <div class="plate" id="pair-plate" aria-label="Pairing code">
+        <span class="plate-state">BACKUP CAM</span>
+        <span class="plate-code" id="pair-code">··· ···</span>
+        <span class="plate-foot">enter on the Screen phone</span>
+      </div>
+      <div class="qr-wrap">
+        <div id="qr" class="qr" role="img" aria-label="QR code that opens the Screen with this code filled in"></div>
+        <p class="qr-hint">Or scan this with the Screen phone's camera</p>
+      </div>
     </div>
-    <div class="row">
-      <button class="pill" id="cam-dim">Dim screen</button>
-      <button class="pill" id="cam-newcode">New code</button>
-      <button class="pill" id="cam-home">Exit</button>
+
+    <div class="cam-live" id="cam-live" hidden>
+      <span class="live-mark" aria-hidden="true"></span>
+      <p class="live-title">Streaming to the Screen</p>
+      <p class="live-sub" id="cam-live-sub">Keep this page open. You can dim the display to save battery.</p>
     </div>
-    <div class="fine small">Keep this page open and the phone unlocked. iPhone stops the camera if Safari goes to the background.</div>
+
+    <div class="cam-controls">
+      <button class="btn btn-quiet" id="cam-dim" type="button">Dim display</button>
+      <button class="btn btn-quiet" id="cam-newcode" type="button">New code</button>
+      <button class="btn btn-quiet" id="cam-stop" type="button">Stop</button>
+    </div>
+    <p class="fine cam-fine" id="cam-fine">Keep this phone unlocked with the page open. iPhone pauses the camera when Safari goes to the background.</p>
   </div>
-  <div id="dim" class="dim hidden"><div id="dim-text">Streaming · tap to wake</div></div>
+
+  <button id="dim" class="dim" type="button" hidden aria-label="Wake the display">
+    <span class="dim-dot" aria-hidden="true"></span>
+    <span id="dim-text">Streaming. Tap to wake.</span>
+  </button>
 </section>
 
-<!-- SCREEN: JOIN -->
-<section id="v-join" class="view">
-  <div class="home-wrap">
-    <div class="brand"><span class="dot"></span> Screen</div>
-    <p class="sub">Enter the 6-digit code shown on the Camera phone.</p>
-    <input id="join-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="000000">
-    <button class="big" id="join-go"><span class="big-title">Connect</span></button>
-    <button class="pill" id="join-home">Back</button>
-    <p class="fine">Tip: scanning the Camera phone's QR with the iPhone Camera app opens this screen already filled in.</p>
-  </div>
-</section>
+<!-- ============================== JOIN ============================== -->
+<main id="v-join" class="view join" data-view>
+  <header class="home-bar">
+    <button class="back" id="join-back" type="button" aria-label="Back">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+    </button>
+    <span class="brand"><span class="gear-r" aria-hidden="true">R</span>Screen</span>
+    <span></span>
+  </header>
+  <form class="join-body" id="join-form" autocomplete="off" novalidate>
+    <h1 class="join-title">Enter the code on the Camera phone</h1>
+    <label class="plate plate-input" id="join-plate" for="join-code">
+      <span class="plate-state">BACKUP CAM</span>
+      <span class="digits" aria-hidden="true">
+        <span class="d"></span><span class="d"></span><span class="d"></span><span class="gap"></span><span class="d"></span><span class="d"></span><span class="d"></span>
+      </span>
+      <input id="join-code" name="code" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="one-time-code" aria-describedby="join-msg" aria-label="Six-digit pairing code">
+      <span class="plate-foot">6 digits</span>
+    </label>
+    <p class="join-msg" id="join-msg" role="status">The last digit is a check digit, so a typo shows up right away.</p>
+    <button class="btn btn-primary btn-wide" id="join-go" type="submit" disabled>Connect</button>
+  </form>
+</main>
 
-<!-- SCREEN: VIEW -->
-<section id="v-screen" class="view">
+<!-- ============================== SCREEN ============================== -->
+<section id="v-screen" class="view scr dark" data-view aria-label="Backup camera view">
   <div id="stage">
     <video id="remote-video" playsinline muted autoplay></video>
-    <canvas id="overlay"></canvas>
+    <canvas id="overlay" aria-hidden="true"></canvas>
   </div>
-  <div class="hud top">
-    <span class="chip" id="link-chip">Connecting…</span>
-    <span class="chip" id="lag-chip">Lag –</span>
-    <span class="chip" id="ai-chip">AI loading…</span>
-  </div>
-  <div id="zone" class="zone z-off">
-    <div class="zone-name" id="zone-name">–</div>
-    <div class="zone-sub">estimate · not a measurement</div>
-  </div>
-  <canvas id="depth-inset" class="inset hidden" width="96" height="54"></canvas>
-  <button id="gear" class="gear" aria-label="Settings">⚙︎</button>
-  <button id="mute" class="mutebtn" aria-label="Mute">🔊</button>
-  <div id="sheet" class="sheet hidden">
-    <div class="sheet-row"><label><input type="checkbox" id="opt-guides" checked> Guide lines</label></div>
-    <div class="sheet-row"><label><input type="checkbox" id="opt-mirror" checked> Mirror image (like a real backup cam)</label></div>
-    <div class="sheet-row"><label><input type="checkbox" id="opt-boxes" checked> Show detected objects</label></div>
-    <div class="sheet-row">
-      <label for="opt-mode">Warnings from</label>
-      <select id="opt-mode">
-        <option value="both">Objects + depth AI</option>
-        <option value="objects">Objects only (fastest)</option>
-        <option value="depth">Depth AI only</option>
-        <option value="off">Off</option>
-      </select>
+
+  <div class="hud hud-top">
+    <div class="chip link-chip" id="link-chip" title="Connection quality">
+      <span class="bars" id="link-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="link-label">Connecting</span>
     </div>
-    <div class="sheet-row col">
-      <label for="opt-sens">Sensitivity <span id="sens-val"></span></label>
-      <input type="range" id="opt-sens" min="0" max="100" value="50">
-      <div class="fine small">Higher warns earlier. Distances are guessed from the picture (no LiDAR), so tune this in a parking lot first.</div>
+    <div class="hud-right">
+      <span class="chip" id="night-chip" hidden>Night view</span>
+      <span class="chip" id="batt-chip" hidden title="Camera phone battery"></span>
+      <button class="chip chip-btn" id="torch-btn" type="button" hidden aria-pressed="false">Light</button>
     </div>
-    <div class="sheet-row"><button class="pill" id="test-beep">Test beep</button><button class="pill" id="scr-home">Disconnect</button></div>
-    <div class="fine small" id="diag"></div>
   </div>
-  <div id="tap-audio" class="tapover hidden"><div>Tap to turn on sound</div></div>
+
+  <div class="demo-banner" id="demo-banner" hidden>
+    <span>Demo. The scene and distance are simulated.</span>
+    <button class="chip chip-btn" id="demo-exit" type="button">Exit demo</button>
+  </div>
+
+  <!-- connecting / reconnecting card -->
+  <div class="scr-wait" id="scr-wait" role="status">
+    <div class="wait-card">
+      <div class="radar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="wait-title" id="wait-title">Looking for the Camera phone</p>
+      <p class="wait-sub" id="wait-sub">Code <b id="wait-code">——</b></p>
+      <button class="btn btn-quiet btn-small" id="wait-cancel" type="button">Change code</button>
+    </div>
+  </div>
+
+  <!-- parking-sensor style zone readout -->
+  <div class="pdc" id="pdc" data-zone="off" aria-live="polite">
+    <svg class="pdc-arcs" viewBox="0 0 160 70" aria-hidden="true">
+      <path class="arc a3" d="M14 60 Q80 -6 146 60"/>
+      <path class="arc a2" d="M32 62 Q80 14 128 62"/>
+      <path class="arc a1" d="M50 64 Q80 34 110 64"/>
+    </svg>
+    <div class="pdc-word" id="zone-name">Ready</div>
+  </div>
+
+  <button id="mute" class="round-btn mute-btn" type="button" aria-label="Mute warnings" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-on"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-off"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l6 6M22 9l-6 6"/></svg>
+  </button>
+  <button id="gear" class="round-btn gear-btn" type="button" aria-label="Settings" aria-expanded="false" aria-controls="sheet">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+  </button>
+
+  <!-- calibration bar -->
+  <div class="calib-bar" id="calib-bar" hidden>
+    <p>Drag the dots so the red line sits just behind your bumper and the lines follow the sides of the car.</p>
+    <div class="calib-actions">
+      <button class="btn btn-quiet btn-small" id="calib-reset" type="button">Reset</button>
+      <button class="btn btn-primary btn-small" id="calib-done" type="button">Done</button>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside id="sheet" class="sheet" aria-label="Settings" aria-hidden="true" inert>
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 class="sheet-title">Settings</h2>
+
+    <div class="field">
+      <span class="field-label" id="lbl-mode">Warnings come from</span>
+      <div class="seg" role="radiogroup" aria-labelledby="lbl-mode" id="opt-mode">
+        <button type="button" role="radio" data-value="both">Both</button>
+        <button type="button" role="radio" data-value="objects">Objects</button>
+        <button type="button" role="radio" data-value="depth">Depth</button>
+        <button type="button" role="radio" data-value="off">Off</button>
+      </div>
+      <p class="field-help" id="mode-help"></p>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="opt-sens">Warn earlier <output id="sens-val" for="opt-sens"></output></label>
+      <input type="range" id="opt-sens" min="0" max="100" value="50" step="5">
+      <p class="field-help">Distances are estimated from the picture, so try this in an empty parking lot first.</p>
+    </div>
+
+    <div class="field">
+      <span class="field-label" id="lbl-night">Night view</span>
+      <div class="seg" role="radiogroup" aria-labelledby="lbl-night" id="opt-night">
+        <button type="button" role="radio" data-value="auto">Auto</button>
+        <button type="button" role="radio" data-value="on">On</button>
+        <button type="button" role="radio" data-value="off">Off</button>
+      </div>
+    </div>
+
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="opt-guides"><span class="track"></span>Guide lines</label>
+      <label class="toggle"><input type="checkbox" id="opt-mirror"><span class="track"></span>Mirror the picture</label>
+      <label class="toggle"><input type="checkbox" id="opt-boxes"><span class="track"></span>Outline what the AI sees</label>
+      <label class="toggle"><input type="checkbox" id="opt-haptics"><span class="track"></span>Vibrate on warnings</label>
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn btn-quiet" id="calib-start" type="button">Adjust guide lines</button>
+      <button class="btn btn-quiet" id="test-beep" type="button">Test beep</button>
+      <button class="btn btn-danger" id="scr-disconnect" type="button">Disconnect</button>
+    </div>
+
+    <details class="diag">
+      <summary>Connection details</summary>
+      <dl id="diag"></dl>
+    </details>
+  </aside>
+
+  <canvas id="depth-inset" class="inset" width="96" height="54" hidden aria-hidden="true"></canvas>
+  <button id="tap-audio" class="tapover" type="button" hidden>Tap to turn on warning sounds</button>
 </section>
 
-<script src="vendor/peerjs.min.js"></script>
-<script src="vendor/qrcode.js"></script>
-<script src="vendor/tf.min.js" defer></script>
-<script src="vendor/coco-ssd.min.js" defer></script>
-<script type="module" src="app.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/peerjs.min.js" defer></script>
+<script src="vendor/qrcode.js" defer></script>
+<script type="module" src="src/main.js"></script>
 </body>
 </html>

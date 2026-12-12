@@ -1,0 +1,159 @@
+// Guide lines, AI outlines and the calibration handles, drawn on one canvas
+// over the video. All geometry comes from core/corridor.js.
+
+import { S, prefs, savePrefs } from '../state.js';
+import { $ } from './dom.js';
+import { BANDS, guidePath, corridorAt, yAtFraction, sanitizeCalibration, DEFAULT_CALIBRATION } from '../core/corridor.js';
+
+const COLORS = { stop: '#ff3b2f', close: '#f5b700', go: '#2fc46f' };
+let canvas, ctx, video, dpr = 1;
+let calibrating = false, drag = null;
+
+export function initOverlay(videoEl) {
+  canvas = $('#overlay'); ctx = canvas.getContext('2d'); video = videoEl;
+  addEventListener('resize', resize);
+  video.addEventListener('loadedmetadata', resize);
+  canvas.addEventListener('pointerdown', onDown);
+  canvas.addEventListener('pointermove', onMove);
+  canvas.addEventListener('pointerup', onUp);
+  canvas.addEventListener('pointercancel', onUp);
+  resize();
+  requestAnimationFrame(frame);
+}
+
+export function resize() {
+  if (!canvas) return;
+  dpr = Math.min(2, devicePixelRatio || 1);
+  canvas.width = Math.round(canvas.clientWidth * dpr);
+  canvas.height = Math.round(canvas.clientHeight * dpr);
+}
+
+/** Where the picture actually sits inside the element (object-fit: contain). */
+function videoRect() {
+  const W = canvas.width, H = canvas.height, vw = video.videoWidth || 16, vh = video.videoHeight || 9;
+  const s = Math.min(W / vw, H / vh), w = vw * s, h = vh * s;
+  return { x: (W - w) / 2, y: (H - h) / 2, w, h };
+}
+
+function stroke(points, color, width, r) {
+  ctx.beginPath();
+  points.forEach(([x, y], i) => { const X = r.x + x * r.w, Y = r.y + y * r.h; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = width + 3 * dpr; ctx.stroke();
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
+}
+
+function drawGuides(r, cal) {
+  const w = Math.max(3 * dpr, r.w / 230);
+  const bands = [[0, BANDS.stop, COLORS.stop, 'stop'], [BANDS.stop, BANDS.close, COLORS.close, 'close'], [BANDS.close, 1, COLORS.go, 'clear']];
+
+  // light the band the driver is currently in, very softly
+  const active = bands.find((b) => b[3] === S.zone);
+  if (active && S.zone !== 'clear') {
+    const [t0, t1, col] = active;
+    const left = guidePath(0, t0, t1, cal), right = guidePath(1, t1, t0, cal);
+    ctx.beginPath();
+    [...left, ...right].forEach(([x, y], i) => { const X = r.x + x * r.w, Y = r.y + y * r.h; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
+    ctx.closePath(); ctx.fillStyle = col + (S.zone === 'stop' ? '38' : '22'); ctx.fill();
+  }
+
+  for (const [t0, t1, col] of bands) {
+    stroke(guidePath(0, t0, t1, cal), col, w, r);
+    stroke(guidePath(1, t0, t1, cal), col, w, r);
+    // cross line at the far edge of each band, bowed like the lens bends it
+    const y = yAtFraction(t1, cal), [a, b] = corridorAt(y, cal);
+    const pts = []; for (let i = 0; i <= 10; i++) { const u = i / 10; pts.push([a + (b - a) * u, y + Math.sin(u * Math.PI) * 0.012]); }
+    stroke(pts, col, w * 0.9, r);
+  }
+}
+
+function drawObjects(r) {
+  if (!S.ai.objects.length) return;
+  const lw = Math.max(2 * dpr, r.w / 320);
+  ctx.font = `600 ${Math.round(13 * dpr)}px Barlow, system-ui, sans-serif`;
+  ctx.textBaseline = 'middle';
+  for (const o of S.ai.objects) {
+    let [x, y, w, h] = o.box; if (prefs.mirror) x = 1 - x - w;
+    const X = r.x + x * r.w, Y = r.y + y * r.h, Wd = w * r.w, Ht = h * r.h;
+    const col = o.zone === 'stop' ? COLORS.stop : o.zone === 'close' ? COLORS.close : o.inPath ? COLORS.go : 'rgba(255,255,255,.55)';
+    // corner brackets instead of a full box: reads as "detected", stays out of the way
+    const c = Math.min(Wd, Ht) * 0.22;
+    ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+    for (const [cx, cy, dx, dy] of [[X, Y, 1, 1], [X + Wd, Y, -1, 1], [X, Y + Ht, 1, -1], [X + Wd, Y + Ht, -1, -1]]) {
+      ctx.moveTo(cx, cy + dy * c); ctx.lineTo(cx, cy); ctx.lineTo(cx + dx * c, cy);
+    }
+    ctx.stroke();
+    const label = o.cls, pad = 6 * dpr, tw = ctx.measureText(label).width + pad * 2, th = 20 * dpr;
+    const ly = Math.max(r.y + th / 2, Y - th / 2 - 4 * dpr);
+    ctx.fillStyle = 'rgba(10,12,14,.72)';
+    ctx.beginPath(); ctx.roundRect(X, ly - th / 2, tw, th, th / 2); ctx.fill();
+    ctx.fillStyle = col; ctx.fillText(label, X + pad, ly);
+  }
+}
+
+/* ---------- calibration ---------- */
+function handles(cal, r) {
+  const yN = 1, yF = cal.horizon;
+  const [nl, nr] = corridorAt(yN, cal), [fl, fr] = corridorAt(yF, cal);
+  const at = (x, y) => [r.x + x * r.w, r.y + Math.min(y, 0.985) * r.h];
+  return [
+    { id: 'nearL', p: at(nl, yN) }, { id: 'nearR', p: at(nr, yN) },
+    { id: 'farL', p: at(fl, yF) }, { id: 'farR', p: at(fr, yF) },
+  ];
+}
+
+function drawHandles(r) {
+  for (const h of handles(prefs.calibration, r)) {
+    const [x, y] = h.p, active = drag?.id === h.id;
+    ctx.beginPath(); ctx.arc(x, y, (active ? 18 : 14) * dpr, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(245,183,0,.25)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, 8 * dpr, 0, Math.PI * 2);
+    ctx.fillStyle = '#f5b700'; ctx.fill(); ctx.lineWidth = 2 * dpr; ctx.strokeStyle = '#1c2023'; ctx.stroke();
+  }
+}
+
+const toCanvas = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) * dpr, (e.clientY - b.top) * dpr]; };
+
+function onDown(e) {
+  if (!calibrating) return;
+  const [x, y] = toCanvas(e), r = videoRect();
+  let best = null, bestD = 44 * dpr;
+  for (const h of handles(prefs.calibration, r)) { const d = Math.hypot(h.p[0] - x, h.p[1] - y); if (d < bestD) { best = h; bestD = d; } }
+  if (!best) return;
+  drag = { id: best.id }; canvas.setPointerCapture(e.pointerId); e.preventDefault();
+}
+
+function onMove(e) {
+  if (!drag) return;
+  const [cx, cy] = toCanvas(e), r = videoRect();
+  const x = (cx - r.x) / r.w, y = (cy - r.y) / r.h;
+  const c = { ...prefs.calibration };
+  const nearL = c.center - c.nearHalf, nearR = c.center + c.nearHalf;
+  if (drag.id === 'nearL' || drag.id === 'nearR') {
+    // moving one bumper corner keeps the other where it is
+    const l = drag.id === 'nearL' ? Math.min(x, nearR - 0.2) : nearL;
+    const rr = drag.id === 'nearR' ? Math.max(x, nearL + 0.2) : nearR;
+    c.center = (l + rr) / 2; c.nearHalf = (rr - l) / 2;
+  } else {
+    c.farHalf = Math.abs(x - c.center);
+    c.horizon = y;
+  }
+  prefs.calibration = sanitizeCalibration(c);
+}
+
+function onUp() { if (drag) { drag = null; savePrefs(); } }
+
+export function setCalibrating(on) { calibrating = on; drag = null; }
+export function resetCalibration() { prefs.calibration = { ...DEFAULT_CALIBRATION }; savePrefs(); }
+
+/* ---------- frame ---------- */
+function frame() {
+  requestAnimationFrame(frame);
+  if (!canvas || (S.role !== 'screen' && S.role !== 'demo')) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!S.connected) return;
+  const r = videoRect();
+  if (prefs.guides || calibrating) drawGuides(r, prefs.calibration);
+  if (prefs.boxes && !calibrating) drawObjects(r);
+  if (calibrating) drawHandles(r);
+}
