@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { thresholds, zoneFor, scoreObjects, scoreDepth, ZoneFilter, fuseScores, closenessFor } from '../../src/core/proximity.js';
+import { BANDS, yAtFraction } from '../../src/core/corridor.js';
+import { thresholds, zoneFor, scoreObjects, positionScore, scoreDepth, ZoneFilter, fuseScores, closenessFor } from '../../src/core/proximity.js';
 
 const W = 1280, H = 720;
 const box = (cls, x, y, w, h) => ({ class: cls, score: 0.9, bbox: [x * W, y * H, w * W, h * H] });
@@ -17,6 +18,24 @@ test('a person right behind the bumper is STOP; the same person far away is CLEA
   const far = scoreObjects([box('person', 0.47, 0.3, 0.06, 0.15)], W, H);
   assert.equal(near.objects[0].zone, 'stop');
   assert.equal(far.objects[0].zone, 'clear');
+});
+
+test('the guide-line colours and the warning agree at standard sensitivity', () => {
+  const th = thresholds(50);
+  assert.equal(positionScore(1), 0);
+  assert.equal(positionScore(0), 1);
+  assert.ok(Math.abs(positionScore(BANDS.close) - th.close) < 1e-9);
+  assert.ok(Math.abs(positionScore(BANDS.stop) - th.stop) < 1e-9);
+  // a small object standing in the yellow band, then in the red band
+  const y = (f) => yAtFraction(f);
+  assert.equal(scoreObjects([box('dog', 0.47, y(0.45) - 0.06, 0.06, 0.06)], W, H).objects[0].zone, 'close');
+  assert.equal(scoreObjects([box('dog', 0.47, y(0.15) - 0.06, 0.06, 0.06)], W, H).objects[0].zone, 'stop');
+  assert.equal(scoreObjects([box('dog', 0.47, y(0.75) - 0.06, 0.06, 0.06)], W, H).objects[0].zone, 'clear');
+});
+
+test('position score only rises toward the bumper', () => {
+  let prev = -1;
+  for (let f = 1; f >= 0; f -= 0.01) { const s = positionScore(f); assert.ok(s >= prev - 1e-12); prev = s; }
 });
 
 test('things outside the corridor are discounted', () => {

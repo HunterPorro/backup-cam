@@ -2,7 +2,7 @@
 // Scores are 0→1 "how close does this look". They are estimates from a single
 // camera picture, not measurements, and the UI says so.
 
-import { corridorOverlap, depthFraction, DEFAULT_CALIBRATION } from './corridor.js';
+import { corridorOverlap, depthFraction, DEFAULT_CALIBRATION, BANDS } from './corridor.js';
 
 export const ZONE_RANK = Object.freeze({ off: 0, clear: 1, close: 2, stop: 3 });
 
@@ -24,6 +24,22 @@ export function closenessFor(score, th) {
   return Math.min(1, Math.max(0, (score - th.close) / (th.stop - th.close)));
 }
 
+/** Default thresholds: what the guide-line bands mean at standard sensitivity. */
+const BASE = thresholds(50);
+
+/**
+ * Score for where something touches the ground, read off the guide lines, so
+ * the colours on screen and the warning agree: crossing into the yellow band
+ * scores exactly CLOSE and into the red band exactly STOP (at standard
+ * sensitivity). `frac` is 0 at the bumper and 1 at the horizon.
+ */
+export function positionScore(frac) {
+  const f = Math.min(1, Math.max(0, frac));
+  if (f >= BANDS.close) return BASE.close * (1 - f) / (1 - BANDS.close);
+  if (f >= BANDS.stop) return BASE.close + (BASE.stop - BASE.close) * (BANDS.close - f) / (BANDS.close - BANDS.stop);
+  return BASE.stop + (1 - BASE.stop) * (BANDS.stop - f) / BANDS.stop;
+}
+
 /**
  * Score detector boxes. `preds` are COCO-SSD results in pixels; frame size
  * converts them to normalised coords.
@@ -39,8 +55,9 @@ export function scoreObjects(preds, frameW, frameH, { sensitivity = 50, cal = DE
     const x = p.bbox[0] / frameW, y = p.bbox[1] / frameH, w = p.bbox[2] / frameW, h = p.bbox[3] / frameH;
     const bottom = Math.min(1, y + h);
     const inPath = corridorOverlap(x, w, bottom, cal) > 0.2;
-    const low = 1 - depthFraction(bottom, cal); // 1 at the bumper
-    let score = Math.max(low * 0.9, Math.min(1, h * 1.15), Math.min(1, Math.sqrt(w * h) * 1.1));
+    // where it meets the ground matters most; sheer size catches things the
+    // box bottom misreads, like a car filling the frame
+    let score = Math.max(positionScore(depthFraction(bottom, cal)), Math.min(1, h * 1.15), Math.min(1, Math.sqrt(w * h) * 1.1));
     if (bottom < cal.horizon) score *= 0.6; // above the guide lines: far away
     if (!inPath) score *= 0.55;
     score = Math.min(1, score);

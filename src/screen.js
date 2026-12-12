@@ -10,7 +10,7 @@ import { initOverlay, resize as resizeOverlay, setCalibrating, resetCalibration 
 import { ScreenLink, LINK } from './net/screen-link.js';
 import { readLinkStats } from './net/stats.js';
 import { startAI, syncModels, aiStatusText } from './ai/pipeline.js';
-import { thresholds, fuseScores, ZoneFilter, zoneFor } from './core/proximity.js';
+import { thresholds, fuseScores, ZoneFilter, scoreObjects } from './core/proximity.js';
 import { hapticFor } from './core/cadence.js';
 import { linkHealth, routeLabel } from './core/link-quality.js';
 import { meanLuma, NightDetector, nightFilter } from './core/luminance.js';
@@ -72,11 +72,13 @@ export function startDemo({ exit } = {}) {
   setLinkChip({ bars: 4, label: 'Simulated', tone: 'good' });
   clearInterval(demoTimer);
   demoTimer = setInterval(() => {
-    const r = demo.reading();
-    const th = thresholds(prefs.sens);
-    S.ai.objects = [{ cls: 'cone', confidence: 1, box: [r.box.x, r.box.y, r.box.w, r.box.h], inPath: true, score: r.score, zone: zoneFor(r.score, th) }];
-    S.ai.objScore = r.score;
-    applyScore(r.score);
+    // the simulated cone goes through the same scoring as a real detection
+    const { box } = demo.reading();
+    if (!box) return;
+    const cal = prefs.mirror ? { ...prefs.calibration, center: 1 - prefs.calibration.center } : prefs.calibration;
+    const r = scoreObjects([{ class: 'cone', score: 1, bbox: [box.x, box.y, box.w, box.h] }], 1, 1, { sensitivity: prefs.sens, cal });
+    S.ai.objects = r.objects; S.ai.objScore = r.best;
+    applyScore(r.best);
   }, 80);
 }
 

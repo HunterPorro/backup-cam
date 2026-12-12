@@ -19,17 +19,12 @@ export function distanceAt(t) {
   const k = (s - 12) / 3; return 0.45 + k * k * 5.75;                                            // pull away
 }
 
-/** Simulated proximity score 0→1 for a distance in metres. */
-export function scoreAtDistance(d) {
-  return Math.min(1, Math.max(0, 1.12 - d * 0.26));
-}
-
 export function createDemoScene() {
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
   const t0 = performance.now();
-  let raf = 0, current = { d: 6, score: 0, box: null };
+  let raf = 0, current = { d: 6, box: null };
 
   // a little film grain so it reads as a camera, not a vector drawing
   const grain = document.createElement('canvas'); grain.width = 256; grain.height = 256;
@@ -136,7 +131,7 @@ export function createDemoScene() {
     ctx.fillStyle = ctx.createPattern(grain, 'repeat');
     ctx.translate((t * 977) % 256, (t * 613) % 256); ctx.fillRect(-256, -256, W + 512, H + 512);
     ctx.restore();
-    current = { d, score: scoreAtDistance(d), box };
+    current = { d, box };
   }
   render();
 
