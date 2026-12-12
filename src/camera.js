@@ -7,6 +7,7 @@ import { $, show, toast } from './ui/dom.js';
 import { keepAwake } from './ui/wake-lock.js';
 import { newCode, isValidCode, peerIdFor, joinUrl, formatCode } from './core/pairing.js';
 import { parseMessage, msg } from './core/protocol.js';
+import { createDemoScene } from './demo/scene.js';
 
 const CODE_KEY = 'bcam-code';
 let peer = null, stream = null, retry = 0, leaving = false;
@@ -51,7 +52,7 @@ function refreshStatus() {
 export async function startCamera() {
   S.role = 'camera'; leaving = false;
   show('v-camera'); keepAwake(true); setStep('camera');
-  $('#v-camera').classList.remove('is-failed'); $('#cam-stop').textContent = 'Stop';
+  $('#v-camera').classList.remove('is-failed', 'is-preview'); $('#cam-stop-label').textContent = 'Stop';
   status('Starting the camera');
   try {
     stream = await navigator.mediaDevices.getUserMedia({
@@ -64,7 +65,7 @@ export async function startCamera() {
       ? 'Camera access is off. Allow it in your browser settings, then reload.'
       : 'This device has no camera the browser can use. Try a phone with a rear camera.');
     // nothing to pair without a picture: drop the code and QR, leave a way back
-    $('#v-camera').classList.add('is-failed'); $('#cam-stop').textContent = 'Go back';
+    $('#v-camera').classList.add('is-failed'); $('#cam-stop-label').textContent = 'Go back';
     keepAwake(false);
     return;
   }
@@ -79,6 +80,22 @@ export async function startCamera() {
   renderCode();
   watchBattery();
   register();
+}
+
+/**
+ * Preview of the Camera screen fed by the simulated garage, for the landing
+ * page. Nothing is registered with the broker, so the code can't be joined.
+ */
+export function startCameraPreview() {
+  S.role = 'camera-preview'; leaving = true;
+  show('v-camera'); setStep('camera');
+  $('#v-camera').classList.add('is-preview');
+  const scene = createDemoScene();
+  stream = scene.stream || null;
+  if (stream) $('#local-video').srcObject = stream;
+  S.code = newCode();
+  renderCode();
+  status('Ready. Enter this code on the other phone.');
 }
 
 export function stopCamera() {

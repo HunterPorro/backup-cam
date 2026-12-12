@@ -2,7 +2,10 @@
 // runs the proximity AI and turns it into the CLEAR / CLOSE / STOP readout,
 // beeps and vibration.
 
-import { S, log, prefs, savePrefs } from './state.js';
+import { S, log, prefs, savePrefs, params } from './state.js';
+
+// inside the landing page's previews: silent, no buzzing, no prompts
+const EMBED = params.has('embed');
 import { $, show, toast, segmented } from './ui/dom.js';
 import { keepAwake } from './ui/wake-lock.js';
 import { unlockAudio, audioReady, setWarning, beep } from './ui/audio.js';
@@ -88,8 +91,10 @@ function setup(exit) {
   onExit = exit || onExit;
   show('v-screen');
   keepAwake(true);
-  if (unlockAudio()) setWarning({ enabled: true });
-  setTimeout(() => { $('#tap-audio').hidden = audioReady(); }, 400);
+  if (!EMBED) {
+    if (unlockAudio()) setWarning({ enabled: true });
+    setTimeout(() => { $('#tap-audio').hidden = audioReady(); }, 400);
+  }
   if (!overlayReady) { initOverlay(video); overlayReady = true; }
   if (!uiReady) { wireUi(); uiReady = true; }
   applyPrefs();
@@ -207,7 +212,7 @@ function applyScore(score) {
   const prev = S.zone;
   const r = zoneFilter.update(score, thresholds(prefs.sens));
   setZone(r.zone, r.closeness);
-  if (r.changed && prefs.haptics && navigator.vibrate) { const p = hapticFor(prev, r.zone); if (p) navigator.vibrate(p); }
+  if (r.changed && prefs.haptics && !EMBED && navigator.vibrate) { const p = hapticFor(prev, r.zone); if (p) navigator.vibrate(p); }
 }
 
 const ZONE_WORD = { off: 'Ready', clear: 'CLEAR', close: 'CLOSE', stop: 'STOP' };
@@ -216,7 +221,7 @@ function setZone(zone, closeness) {
   const pdc = $('#pdc');
   if (pdc.dataset.zone !== zone) { pdc.dataset.zone = zone; $('#zone-name').textContent = prefs.mode === 'off' && zone === 'off' ? 'Warnings off' : ZONE_WORD[zone]; }
   pdc.style.setProperty('--k', closeness.toFixed(2));
-  setWarning({ zone, closeness, muted: prefs.muted });
+  setWarning({ zone, closeness, muted: prefs.muted || EMBED });
 }
 
 function drawInset({ map, w, h }) {

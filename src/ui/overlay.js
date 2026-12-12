@@ -5,7 +5,7 @@ import { S, prefs, savePrefs } from '../state.js';
 import { $ } from './dom.js';
 import { BANDS, guidePath, corridorAt, yAtFraction, sanitizeCalibration, DEFAULT_CALIBRATION } from '../core/corridor.js';
 
-const COLORS = { stop: '#ff3b2f', close: '#f5b700', go: '#2fc46f' };
+const COLORS = { stop: '#ff4433', close: '#f5b700', go: '#2bc46f' };
 let canvas, ctx, video, dpr = 1;
 let calibrating = false, drag = null;
 
@@ -43,8 +43,25 @@ function stroke(points, color, width, r) {
   ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
 }
 
+/** A line that thins with distance, like paint on the ground seen in perspective. */
+function strokeTapered(points, color, w0, w1, r) {
+  ctx.lineCap = 'round';
+  const n = points.length - 1;
+  for (const pass of [0, 1]) {
+    ctx.strokeStyle = pass ? color : 'rgba(0,0,0,.45)';
+    for (let i = 0; i < n; i++) {
+      const [x0, y0] = points[i], [x1, y1] = points[i + 1];
+      const w = w0 + (w1 - w0) * ((i + 0.5) / n);
+      ctx.lineWidth = pass ? w : w + 3 * dpr;
+      ctx.beginPath(); ctx.moveTo(r.x + x0 * r.w, r.y + y0 * r.h); ctx.lineTo(r.x + x1 * r.w, r.y + y1 * r.h); ctx.stroke();
+    }
+  }
+}
+
 function drawGuides(r, cal) {
-  const w = Math.max(3 * dpr, r.w / 230);
+  const base = Math.max(3.5 * dpr, r.w / 200);
+  const widthAt = (t) => base * (1.3 - 0.6 * t); // near lines are thicker than far ones
+  const gap = 0.018;                             // a small break where one colour hands over to the next
   const bands = [[0, BANDS.stop, COLORS.stop, 'stop'], [BANDS.stop, BANDS.close, COLORS.close, 'close'], [BANDS.close, 1, COLORS.go, 'clear']];
 
   // light the band the driver is currently in, very softly
@@ -52,18 +69,26 @@ function drawGuides(r, cal) {
   if (active && S.zone !== 'clear') {
     const [t0, t1, col] = active;
     const left = guidePath(0, t0, t1, cal), right = guidePath(1, t1, t0, cal);
+    const g = ctx.createLinearGradient(0, r.y + yAtFraction(t0, cal) * r.h, 0, r.y + yAtFraction(t1, cal) * r.h);
+    g.addColorStop(0, col + (S.zone === 'stop' ? '44' : '2a')); g.addColorStop(1, col + '00');
     ctx.beginPath();
     [...left, ...right].forEach(([x, y], i) => { const X = r.x + x * r.w, Y = r.y + y * r.h; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
-    ctx.closePath(); ctx.fillStyle = col + (S.zone === 'stop' ? '38' : '22'); ctx.fill();
+    ctx.closePath(); ctx.fillStyle = g; ctx.fill();
   }
 
-  for (const [t0, t1, col] of bands) {
-    stroke(guidePath(0, t0, t1, cal), col, w, r);
-    stroke(guidePath(1, t0, t1, cal), col, w, r);
-    // cross line at the far edge of each band, bowed like the lens bends it
-    const y = yAtFraction(t1, cal), [a, b] = corridorAt(y, cal);
-    const pts = []; for (let i = 0; i <= 10; i++) { const u = i / 10; pts.push([a + (b - a) * u, y + Math.sin(u * Math.PI) * 0.012]); }
-    stroke(pts, col, w * 0.9, r);
+  for (const [t0, t1, col, zone] of bands) {
+    const a = t0 ? t0 + gap / 2 : t0, b = t1 < 1 ? t1 - gap / 2 : t1;
+    for (const side of [0, 1]) strokeTapered(guidePath(side, a, b, cal), col, widthAt(a), widthAt(b), r);
+    // distance marks: the red line runs right across, like the bumper; the others are short ticks
+    const y = yAtFraction(t1, cal), [L, R] = corridorAt(y, cal), w = widthAt(t1) * 0.9;
+    if (zone === 'stop') {
+      const pts = []; for (let i = 0; i <= 16; i++) { const u = i / 16; pts.push([L + (R - L) * u, y + Math.sin(u * Math.PI) * 0.014]); }
+      strokeTapered(pts, col, w, w, r);
+    } else {
+      const tick = (R - L) * 0.14;
+      strokeTapered([[L, y], [L + tick, y + 0.002]], col, w, w, r);
+      strokeTapered([[R, y], [R - tick, y + 0.002]], col, w, w, r);
+    }
   }
 }
 

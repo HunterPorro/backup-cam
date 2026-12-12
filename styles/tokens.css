@@ -1,7 +1,7 @@
 /* Backup Cam design tokens.
-   The palette comes from parking garages and road paint: poured concrete,
-   asphalt, traffic-yellow line paint, brake-light red, and the navy ink of a
-   licence plate. */
+   A dark, automotive UI: it's used in a car, often at night, so everything
+   sits on graphite and colour is saved for the things that mean something.
+   The licence plate is the one warm, light object in the app. */
 
 @font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(../assets/fonts/barlow-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(../assets/fonts/barlow-latin-500-normal.woff2) format('woff2'); }
@@ -12,40 +12,45 @@
 @font-face { font-family: 'Barlow Semi Condensed'; font-weight: 800; font-display: swap; src: url(../assets/fonts/barlow-semi-condensed-latin-800-normal.woff2) format('woff2'); }
 
 :root {
-  /* palette */
-  --concrete: #d8dad3;
-  --concrete-hi: #e7e8e2;
-  --concrete-lo: #c4c7be;
-  --asphalt: #23272a;
-  --asphalt-hi: #30353a;
-  --asphalt-lo: #1a1d20;
-  --ink: #1c2023;
-  --ink-soft: #4a5056;
-  --paint: #f5b700;     /* traffic yellow */
-  --paint-ink: #2a2000;
-  --brake: #e0301e;
-  --go: #1fa35b;
+  /* palette: night-time road. Graphite asphalt, white line paint, and the three
+     colours every driver already reads without thinking. */
+  --graphite-0: #0b0c0e;   /* page */
+  --graphite-1: #131518;   /* surface */
+  --graphite-2: #1b1e22;   /* raised */
+  --graphite-3: #262a2f;   /* control fill */
+  --graphite-4: #343a40;   /* control hover / track */
+  --line-white: #f2f3ef;
+  --paint: #f5b700;        /* traffic yellow, the one accent */
+  --paint-ink: #241b00;
+  --brake: #ff4433;
+  --go: #2bc46f;
   --plate: #f4f3ee;
   --plate-ink: #1d3557;
-  --line-white: #f3f2ec;
 
-  /* surfaces for the current scheme (light by default) */
-  --bg: var(--concrete);
-  --surface: var(--concrete-hi);
-  --surface-sunk: var(--concrete-lo);
-  --text: var(--ink);
-  --text-soft: var(--ink-soft);
-  --hairline: rgb(28 32 35 / .14);
+  --bg: var(--graphite-0);
+  --surface: var(--graphite-1);
+  --raised: var(--graphite-2);
+  --control: var(--graphite-3);
+  --text: #f2f3ef;
+  --text-soft: #a0a6ab;
+  --text-faint: #6c737a;
+  --hairline: rgb(255 255 255 / .08);
+  --stroke: rgb(255 255 255 / .1);
 
-  /* type */
+  /* type: Barlow Semi Condensed for anything read at a glance, Barlow for reading */
   --font-body: Barlow, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Barlow Semi Condensed', Barlow, system-ui, sans-serif;
-  --fs-xs: 13px; --fs-s: 15px; --fs-m: 17px; --fs-l: 22px; --fs-xl: 30px; --fs-xxl: 42px; --fs-plate: 56px;
+  --fs-xs: 13px; --fs-s: 15px; --fs-m: 17px; --fs-l: 21px; --fs-xl: 28px; --fs-xxl: clamp(36px, 9vw, 60px); --fs-plate: 56px;
 
-  /* shape */
-  --r-s: 10px; --r-m: 16px; --r-l: 24px; --r-pill: 999px;
-  --shadow-raise: 0 1px 0 rgb(255 255 255 / .55) inset, 0 1px 2px rgb(20 24 28 / .12), 0 6px 18px -8px rgb(20 24 28 / .28);
-  --shadow-float: 0 1px 1px rgb(0 0 0 / .2), 0 12px 32px -12px rgb(0 0 0 / .55);
+  /* space: 4px grid */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+
+  /* shape: outer radius = inner radius + padding, so nested corners stay concentric */
+  --r-s: 10px; --r-m: 14px; --r-l: 22px; --r-xl: 28px; --r-pill: 999px;
+  --shadow-raise: 0 0 0 1px var(--stroke) inset, 0 1px 0 rgb(255 255 255 / .04) inset, 0 10px 30px -14px rgb(0 0 0 / .8);
+  --shadow-float: 0 0 0 1px rgb(255 255 255 / .06), 0 18px 48px -16px rgb(0 0 0 / .85);
+  --glass: rgb(14 16 18 / .64);
+  --glass-blur: blur(14px) saturate(1.5);
 
   /* motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -57,28 +62,9 @@
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-l: env(safe-area-inset-left, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1d2124;
-    --surface: var(--asphalt-hi);
-    --surface-sunk: var(--asphalt-lo);
-    --text: #e9eae5;
-    --text-soft: #a3a9ad;
-    --hairline: rgb(233 234 229 / .12);
-    --shadow-raise: 0 1px 0 rgb(255 255 255 / .06) inset, 0 1px 2px rgb(0 0 0 / .4), 0 8px 22px -10px rgb(0 0 0 / .7);
-  }
-}
-
-/* Camera and Screen are always dark: they're looked at in a car, often at night. */
-.dark {
-  --bg: #0f1113;
-  --surface: rgb(29 33 36 / .92);
-  --surface-sunk: #15181a;
-  --text: #eef0ea;
-  --text-soft: #a7adb1;
-  --hairline: rgb(238 240 234 / .12);
   color-scheme: dark;
-  color: var(--text); /* re-resolve: body computed its colour from the light tokens */
 }
+
+/* Camera and Screen sit on pure black, since they're looked at in a car at night. */
+.dark { --bg: #000; }

@@ -12,6 +12,7 @@ export function show(id) {
   }
   current = id;
   document.documentElement.dataset.view = id;
+  document.dispatchEvent(new CustomEvent('viewchange', { detail: id }));
 }
 export const currentView = () => current;
 
