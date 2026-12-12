@@ -12,6 +12,7 @@ import { codeFromHash } from './core/pairing.js';
 import { unlockAudio } from './ui/audio.js';
 import { initJoin, openJoin } from './ui/join.js';
 import { initPreviews } from './ui/previews.js';
+import { initBay } from './ui/bay.js';
 import { startCamera, startCameraPreview, onCameraStop } from './camera.js';
 import { startScreen, startLoopback, startDemo } from './screen.js';
 
@@ -41,7 +42,7 @@ function route() {
   if (params.has('demo')) { startDemo({ exit: afterScreen }); return; }
   show('v-home');
 }
-if (!EMBED) initPreviews();
+if (!EMBED) { initPreviews(); initBay(); }
 route();
 
 // Offline shell + cached models after the first visit. Pairing still needs a

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0c0e">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#cdcac3">
+<meta name="color-scheme" content="light dark">
 <meta name="description" content="Turn two phones into a backup camera. Live video between the phones, guide lines, and on-device AI that beeps as you get close. Runs in the browser.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -50,71 +50,131 @@
 <!-- ============================== HOME ============================== -->
 <main id="v-home" class="view home" data-view>
   <header class="home-bar">
-    <span class="brand"><img class="brand-mark" src="assets/icon.svg" alt="" width="30" height="30">Backup Cam</span>
+    <span class="brand"><img class="brand-mark" src="assets/icon.svg" alt="" width="32" height="32">Backup Cam</span>
     <a class="home-link" href="https://github.com/HunterPorro/backup-cam" rel="noopener">
       <svg class="i" aria-hidden="true"><use href="#i-github"/></svg>Source
     </a>
   </header>
 
-  <div class="home-grid">
-    <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Turn a spare phone into a backup camera.</h1>
-      <p class="lede">Mount one phone on the back of the car and watch from the other. Guide lines and beeps tell you how close you are. It runs in the browser, so there's nothing to install.</p>
-    </section>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Your spare phone is now a backup camera.</h1>
+      <p class="lede">Mount one phone on the back of the car and watch from the other. Guide lines and beeps tell you how close you are, and it all runs in the browser.</p>
 
-    <!-- the product is the hero: the real app, running its simulated drive -->
-    <figure class="stage" aria-label="Preview of the app running a simulated drive">
-      <div class="rig" aria-hidden="true">
-        <div class="device device-screen"><div class="frame" data-w="844" data-h="390"><iframe data-src="?demo&amp;embed" title="Screen phone" tabindex="-1"></iframe></div></div>
-        <div class="device device-camera"><div class="frame" data-w="390" data-h="844"><iframe data-src="?demo=camera&amp;embed" title="Camera phone" tabindex="-1"></iframe></div></div>
-      </div>
-      <div class="preview">
-        <div class="frame" data-w="640" data-h="400" aria-hidden="true"><iframe data-src="?demo&amp;embed=card" title="Simulated drive" tabindex="-1"></iframe></div>
-        <button class="preview-play" id="btn-preview" type="button">
-          <span class="play-pill"><span class="play-dot" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>Watch a simulated drive</span>
+      <!-- a wayfinding sign: two slats on one post -->
+      <nav class="signpost" aria-label="Choose what this phone does">
+        <button class="sign sign-camera" id="btn-camera" type="button">
+          <svg class="sign-pict" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera-phone"/></svg>
+          <span class="sign-text"><span class="sign-title">Camera</span><span class="sign-hint">This phone goes on the back of the car</span></span>
+          <svg class="sign-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg>
         </button>
-      </div>
-      <figcaption class="fine stage-cap">A simulated drive. The garage and the distances are drawn, not filmed.</figcaption>
-    </figure>
-
-    <section class="choose" aria-labelledby="choose-title">
-      <h2 class="choose-title" id="choose-title">What will this phone do?</h2>
-      <nav class="roles" aria-label="Choose what this phone does">
-        <button class="role" id="btn-camera" type="button">
-          <span class="role-tile tile-paint" aria-hidden="true"><svg class="i"><use href="#i-camera-phone"/></svg></span>
-          <span class="role-text">
-            <span class="role-title">Camera</span>
-            <span class="role-hint">Rides on the back of the car</span>
-          </span>
-          <svg class="i role-chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-        </button>
-        <button class="role" id="btn-screen" type="button">
-          <span class="role-tile tile-road" aria-hidden="true"><svg class="i"><use href="#i-screen-phone"/></svg></span>
-          <span class="role-text">
-            <span class="role-title">Screen</span>
-            <span class="role-hint">Stays up front with you</span>
-          </span>
-          <svg class="i role-chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        <button class="sign sign-screen" id="btn-screen" type="button">
+          <svg class="sign-pict" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-screen-phone"/></svg>
+          <span class="sign-text"><span class="sign-title">Screen</span><span class="sign-hint">This phone stays up front with you</span></span>
+          <svg class="sign-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M12.5 5.5L19 12l-6.5 6.5"/></svg>
         </button>
       </nav>
       <button class="demo-link" id="btn-demo" type="button">
         <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
         Only have one phone? Watch a simulated drive
       </button>
-    </section>
-  </div>
+    </div>
+
+    <!-- the one illustration: a car reversing into bay 14, seen from above -->
+    <figure class="bay" id="bay" data-zone="clear" aria-label="Drawing of a car reversing into a parking space. The warning goes from clear to close to stop as it nears the kerb.">
+      <svg class="bay-svg" viewBox="0 0 420 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <clipPath id="bay-floor"><rect x="0" y="0" width="420" height="540"/></clipPath>
+          <linearGradient id="bay-fan" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="currentColor" stop-opacity=".42"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+          </linearGradient>
+          <pattern id="bay-hazard" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="22" height="22" fill="#202327"/><rect width="11" height="22" fill="#ffc21f"/>
+          </pattern>
+        </defs>
+        <g class="bay-floor">
+          <rect x="62" y="-20" width="12" height="560" class="paint"/>
+          <rect x="346" y="-20" width="12" height="560" class="paint"/>
+          <text x="210" y="112" class="bay-num" text-anchor="middle">14</text>
+          <rect x="150" y="506" width="120" height="16" rx="3" class="kerb"/>
+          <g class="cone" transform="translate(312 512)">
+            <rect x="-18" y="-18" width="36" height="36" rx="6"/>
+            <circle r="13" class="cone-body"/>
+            <circle r="9.5" class="cone-band"/>
+            <circle r="3.5" class="cone-tip"/>
+          </g>
+          <rect x="0" y="540" width="420" height="11" fill="url(#bay-hazard)"/>
+          <rect x="0" y="551" width="420" height="49" class="wall"/>
+        </g>
+        <g clip-path="url(#bay-floor)">
+          <g class="bay-fan" id="bay-fan">
+            <path d="M210 292L36 640H384Z" fill="url(#bay-fan)"/>
+            <path class="bay-arc" d="M185 335.3A50 50 0 0 0 235 335.3"/>
+            <path class="bay-arc" d="M162.5 374.3A95 95 0 0 0 257.5 374.3"/>
+            <path class="bay-arc" d="M140 413.2A140 140 0 0 0 280 413.2"/>
+          </g>
+        </g>
+        <g class="bay-car" id="bay-car">
+          <rect x="123" y="42" width="18" height="52" rx="6" class="tyre"/>
+          <rect x="279" y="42" width="18" height="52" rx="6" class="tyre"/>
+          <rect x="123" y="206" width="18" height="52" rx="6" class="tyre"/>
+          <rect x="279" y="206" width="18" height="52" rx="6" class="tyre"/>
+          <ellipse cx="129" cy="104" rx="9" ry="5" class="body"/>
+          <ellipse cx="291" cy="104" rx="9" ry="5" class="body"/>
+          <rect x="132" y="0" width="156" height="292" rx="40" class="body"/>
+          <path d="M146 30Q210 18 274 30" class="crease"/>
+          <path d="M152 84Q210 72 268 84L259 124H161Z" class="glass"/>
+          <rect x="196" y="110" width="28" height="11" rx="2" class="dash-phone"/>
+          <rect x="157" y="124" width="106" height="92" rx="12" class="roof"/>
+          <path d="M161 216H259L266 250Q210 260 154 250Z" class="glass"/>
+          <rect x="146" y="6" width="28" height="8" rx="4" class="headlamp"/>
+          <rect x="246" y="6" width="28" height="8" rx="4" class="headlamp"/>
+          <rect x="140" y="279" width="30" height="8" rx="3" class="taillamp"/>
+          <rect x="250" y="279" width="30" height="8" rx="3" class="taillamp"/>
+          <rect x="174" y="280" width="12" height="6" rx="2" class="reverse"/>
+          <rect x="234" y="280" width="12" height="6" rx="2" class="reverse"/>
+          <rect x="197" y="271" width="26" height="15" rx="3" class="cam-phone"/>
+          <circle cx="204" cy="278.5" r="2.6" class="cam-lens"/>
+        </g>
+      </svg>
+      <figcaption class="bay-readout" aria-hidden="true">
+        <span class="bay-word" id="bay-word">Clear</span>
+        <span class="bay-dist"><span id="bay-dist">3.0</span> m</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="drive" aria-labelledby="drive-title">
+    <div class="drive-inner">
+      <header class="drive-head">
+        <h2 id="drive-title">From the driver&rsquo;s seat</h2>
+        <p>This is the real app on the Screen phone, running its simulated drive. The garage and the distances are drawn, not filmed.</p>
+      </header>
+      <figure class="drive-stage">
+        <div class="device" aria-hidden="true"><div class="frame" data-w="844" data-h="390"><iframe data-src="?demo&amp;embed" title="Screen phone running the simulated drive" tabindex="-1"></iframe></div></div>
+        <ul class="callouts">
+          <li style="--x: 26%; --y: .64; --ax: 0%">Guide lines you can drag to fit your car</li>
+          <li style="--x: 50%; --y: .8; --ax: -50%">A parking-sensor readout, and beeps that speed up as you close in</li>
+          <li style="--x: 92.5%; --y: .9; --ax: -100%">Night view, mirroring and how early to warn</li>
+        </ul>
+      </figure>
+      <button class="btn btn-primary drive-cta" id="btn-preview" type="button"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Watch it full screen</button>
+    </div>
+  </section>
 
   <section class="how" aria-labelledby="how-title">
-    <h2 class="how-title" id="how-title">How it works</h2>
+    <h2 class="how-title" id="how-title">Two phones, three steps</h2>
     <ol class="how-steps">
-      <li><span class="how-n" aria-hidden="true">1</span><b>Open Backup Cam on both phones.</b> Choose Camera on the one that goes on the back of the car.</li>
-      <li><span class="how-n" aria-hidden="true">2</span><b>Pair with the plate code.</b> Type the six digits on the Screen phone, or scan the QR code.</li>
-      <li><span class="how-n" aria-hidden="true">3</span><b>Reverse with the guide lines.</b> Video goes straight between the phones, and on-device AI beeps faster as you get close.</li>
+      <li><span class="how-n" aria-hidden="true">1</span><h3>Open it on both phones</h3><p>Choose Camera on the one that rides on the back of the car, and Screen on the one you&rsquo;ll look at.</p></li>
+      <li><span class="how-n" aria-hidden="true">2</span><h3>Pair with the plate</h3><p>The Camera shows a six-digit code on a licence plate. Type it on the Screen, or scan its QR code.</p></li>
+      <li><span class="how-n" aria-hidden="true">3</span><h3>Back up</h3><p>Video goes straight between the phones. On-device AI watches the picture and beeps faster as you get close.</p></li>
     </ol>
   </section>
 
   <footer class="home-foot">
-    <p class="fine">Distance warnings are estimated from the picture, not measured. Always check your mirrors.</p>
+    <p>Distance warnings are estimated from the picture, not measured. Always check your mirrors.</p>
+    <p>Open source, and nothing to install. <a href="https://github.com/HunterPorro/backup-cam" rel="noopener">Read the code on GitHub</a>.</p>
   </footer>
 </main>
 

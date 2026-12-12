@@ -1,7 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
-  background: var(--bg);
+  background: var(--concrete) var(--texture);
   color: var(--text);
   font: 500 var(--fs-m)/1.45 var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -9,8 +9,8 @@ body {
   overscroll-behavior: none;
   text-rendering: optimizeLegibility;
 }
-h1, h2, p { margin: 0; }
-h1, h2 { text-wrap: balance; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
 svg { display: block; }
@@ -19,7 +19,8 @@ svg { display: block; }
 .i { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 [hidden] { display: none !important; }
 
-:focus-visible { outline: 3px solid var(--paint); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--plate-ink); outline-offset: 3px; border-radius: var(--r-xs); }
+.dark :focus-visible { outline-color: var(--paint); }
 
 .view { display: none; min-height: 100%; }
 .view.active { display: flex; }
@@ -31,41 +32,41 @@ svg { display: block; }
 
 .fine { color: var(--text-soft); font-size: var(--fs-xs); line-height: 1.4; }
 
-/* ---------- buttons ---------- */
+/* ---------- buttons: flat sign plates, not pills ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 46px; padding: 0 18px; border-radius: var(--r-pill);
-  font-weight: 600; font-size: var(--fs-s);
-  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) ease, opacity var(--t-fast) ease;
+  min-height: 48px; padding: 0 18px; border-radius: var(--r-s);
+  font: 700 var(--fs-m)/1 var(--font-display); letter-spacing: .01em;
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 .btn:active:not(:disabled) { transform: scale(.97); }
-.btn:disabled { opacity: .45; cursor: default; }
-.btn-primary { background: var(--paint); color: var(--paint-ink); box-shadow: 0 1px 0 rgb(255 255 255 / .35) inset, 0 8px 20px -10px rgb(245 183 0 / .55); }
-.btn-primary:disabled { opacity: 1; background: var(--control); color: var(--text-faint); box-shadow: none; }
-.btn-quiet { background: var(--control); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .05); }
-.btn-danger { background: rgb(255 68 51 / .14); color: #ff7a6a; }
-.btn-wide { width: 100%; min-height: 56px; font-size: var(--fs-m); }
-.btn-small { min-height: 38px; padding: 0 14px; font-size: var(--fs-xs); }
+.btn:disabled { cursor: default; }
+.btn-primary { background: var(--paint); color: var(--paint-ink); box-shadow: var(--sign-edge), 0 2px 0 rgb(0 0 0 / .18); }
+.btn-primary:disabled { background: transparent; color: var(--text-faint); box-shadow: inset 0 0 0 2px currentColor; }
+.btn-quiet { background: var(--control); color: var(--text); box-shadow: inset 0 0 0 1px var(--stroke); }
+.btn-danger { background: var(--brake); color: #fff; box-shadow: var(--sign-edge); }
+.btn-wide { width: 100%; min-height: 58px; font-size: var(--fs-l); }
+.btn-small { min-height: 38px; padding: 0 14px; font-size: var(--fs-s); }
 @media (hover: hover) and (pointer: fine) {
-  .btn-quiet:hover { background: var(--graphite-4); }
+  .btn-quiet:hover { background: var(--asphalt-3); }
+  .btn-primary:hover:not(:disabled) { background: #ffcc45; }
 }
 
 /* ---------- licence plate ---------- */
 .plate {
-  --plate-pad: 10px;
   position: relative; display: grid; justify-items: center; gap: 0;
   width: min(300px, 100%); padding: 8px 18px 10px;
-  border-radius: 12px; background: var(--plate); color: var(--plate-ink);
-  /* embossed rim + the two bolt holes */
+  border-radius: 9px; background: var(--plate); color: var(--plate-ink);
+  /* pressed-steel rim and the two bolt holes */
   box-shadow:
     inset 0 0 0 3px var(--plate),
     inset 0 0 0 5px var(--plate-ink),
-    inset 0 2px 0 6px rgb(255 255 255 / .6),
-    0 2px 0 rgb(0 0 0 / .12),
-    0 14px 30px -14px rgb(0 0 0 / .6);
+    inset 0 2px 0 6px rgb(255 255 255 / .55),
+    0 1px 0 rgb(0 0 0 / .25),
+    0 12px 24px -14px rgb(0 0 0 / .65);
   background-image:
-    radial-gradient(circle at 18% 16%, rgb(29 53 87 / .28) 0 3px, transparent 3.5px),
-    radial-gradient(circle at 82% 16%, rgb(29 53 87 / .28) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 17% 17%, rgb(29 58 122 / .32) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 83% 17%, rgb(29 58 122 / .32) 0 3px, transparent 3.5px),
     linear-gradient(180deg, #fbfaf6, var(--plate));
 }
 .plate-state { font: 700 12px/1.2 var(--font-display); letter-spacing: .32em; padding-top: 4px; color: var(--brake); }
@@ -74,13 +75,13 @@ svg { display: block; }
   font-variant-numeric: tabular-nums; white-space: pre;
   text-shadow: 0 1px 0 #fff, 0 -1px 0 rgb(0 0 0 / .18);
 }
-.plate-foot { font: 600 11px/1.2 var(--font-body); color: rgb(29 53 87 / .7); padding-bottom: 2px; }
+.plate-foot { font: 600 11px/1.2 var(--font-body); color: rgb(29 58 122 / .7); padding-bottom: 2px; }
 
 /* ---------- toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: calc(24px + var(--safe-b)); z-index: 50;
-  max-width: min(420px, calc(100% - 32px)); padding: 12px 16px; border-radius: var(--r-m);
-  background: var(--raised); color: var(--text); font-size: var(--fs-s); box-shadow: var(--shadow-float);
+  max-width: min(420px, calc(100% - 32px)); padding: 12px 16px; border-radius: var(--r-s);
+  background: var(--asphalt); color: #f1f1ec; font-size: var(--fs-s); font-weight: 600; box-shadow: var(--shadow-float);
   opacity: 0; transform: translate(-50%, 8px); pointer-events: none;
   transition: opacity var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out);
 }

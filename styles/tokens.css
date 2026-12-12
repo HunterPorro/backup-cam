@@ -1,7 +1,9 @@
 /* Backup Cam design tokens.
-   A dark, automotive UI: it's used in a car, often at night, so everything
-   sits on graphite and colour is saved for the things that mean something.
-   The licence plate is the one warm, light object in the app. */
+   The app borrows its look from the place it's used: a parking garage.
+   Pages you set up on are poured concrete with painted floor lines and
+   square-cornered signs; the live camera views are black, because they're
+   watched in a car. Type is Barlow, which was drawn from California highway
+   signs and licence plates. */
 
 @font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(../assets/fonts/barlow-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(../assets/fonts/barlow-latin-500-normal.woff2) format('woff2'); }
@@ -12,45 +14,48 @@
 @font-face { font-family: 'Barlow Semi Condensed'; font-weight: 800; font-display: swap; src: url(../assets/fonts/barlow-semi-condensed-latin-800-normal.woff2) format('woff2'); }
 
 :root {
-  /* palette: night-time road. Graphite asphalt, white line paint, and the three
-     colours every driver already reads without thinking. */
-  --graphite-0: #0b0c0e;   /* page */
-  --graphite-1: #131518;   /* surface */
-  --graphite-2: #1b1e22;   /* raised */
-  --graphite-3: #262a2f;   /* control fill */
-  --graphite-4: #343a40;   /* control hover / track */
-  --line-white: #f2f3ef;
-  --paint: #f5b700;        /* traffic yellow, the one accent */
-  --paint-ink: #241b00;
-  --brake: #ff4433;
-  --go: #2bc46f;
+  /* concrete and paint */
+  --concrete: #cdcac3;       /* the floor: the page on setup screens */
+  --concrete-hi: #dcd9d3;    /* a lighter pour, for panels on the floor */
+  --concrete-lo: #b6b2aa;    /* seams and kerbs */
+  --ink: #202327;            /* stencil ink on concrete */
+  --ink-soft: #50535a;
+  --asphalt: #25272b;        /* the dark stretch of road */
+  --asphalt-2: #303237;
+  --asphalt-3: #3d4046;
+  --paint: #ffc21f;          /* floor-line yellow */
+  --paint-ink: #202327;
+  --brake: #d8382a;          /* stop-sign red */
+  --go: #1e8c52;             /* green on concrete */
+  --go-lit: #45d283;         /* green on black */
   --plate: #f4f3ee;
-  --plate-ink: #1d3557;
+  --plate-ink: #1d3a7a;
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .18 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
 
-  --bg: var(--graphite-0);
-  --surface: var(--graphite-1);
-  --raised: var(--graphite-2);
-  --control: var(--graphite-3);
-  --text: #f2f3ef;
-  --text-soft: #a0a6ab;
-  --text-faint: #6c737a;
-  --hairline: rgb(255 255 255 / .08);
-  --stroke: rgb(255 255 255 / .1);
+  /* roles: setup screens are light, live views override to dark below */
+  --bg: var(--concrete);
+  --surface: var(--concrete-hi);
+  --raised: var(--asphalt);
+  --control: var(--asphalt-2);
+  --text: var(--ink);
+  --text-soft: var(--ink-soft);
+  --text-faint: #7d7f84;
+  --hairline: rgb(32 35 39 / .14);
+  --stroke: rgb(32 35 39 / .2);
 
   /* type: Barlow Semi Condensed for anything read at a glance, Barlow for reading */
   --font-body: Barlow, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Barlow Semi Condensed', Barlow, system-ui, sans-serif;
-  --fs-xs: 13px; --fs-s: 15px; --fs-m: 17px; --fs-l: 21px; --fs-xl: 28px; --fs-xxl: clamp(36px, 9vw, 60px); --fs-plate: 56px;
+  --fs-xs: 13px; --fs-s: 15px; --fs-m: 17px; --fs-l: 21px; --fs-xl: 30px; --fs-xxl: clamp(46px, 12vw, 104px); --fs-plate: 56px;
 
   /* space: 4px grid */
-  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
 
-  /* shape: outer radius = inner radius + padding, so nested corners stay concentric */
-  --r-s: 10px; --r-m: 14px; --r-l: 22px; --r-xl: 28px; --r-pill: 999px;
-  --shadow-raise: 0 0 0 1px var(--stroke) inset, 0 1px 0 rgb(255 255 255 / .04) inset, 0 10px 30px -14px rgb(0 0 0 / .8);
-  --shadow-float: 0 0 0 1px rgb(255 255 255 / .06), 0 18px 48px -16px rgb(0 0 0 / .85);
-  --glass: rgb(14 16 18 / .64);
-  --glass-blur: blur(14px) saturate(1.5);
+  /* shape: signs are cut from flat sheet, so corners stay small and square */
+  --r-xs: 3px; --r-s: 6px; --r-m: 8px; --r-l: 12px; --r-xl: 16px; --r-pill: 999px;
+  --sign-edge: inset 0 0 0 1px rgb(0 0 0 / .14), inset 0 1px 0 rgb(255 255 255 / .28);
+  --shadow-float: 0 1px 0 rgb(0 0 0 / .2), 0 16px 36px -18px rgb(0 0 0 / .7);
 
   /* motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -63,8 +68,20 @@
   --safe-l: env(safe-area-inset-left, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-/* Camera and Screen sit on pure black, since they're looked at in a car at night. */
-.dark { --bg: #000; }
+/* Camera and Screen are black: they're live video, watched in a car. */
+.dark {
+  --bg: #000;
+  --surface: var(--asphalt);
+  --raised: var(--asphalt-2);
+  --control: var(--asphalt-3);
+  --text: #f1f1ec;
+  --text-soft: #a9abae;
+  --text-faint: #75787d;
+  --hairline: rgb(255 255 255 / .1);
+  --stroke: rgb(255 255 255 / .14);
+  --go: var(--go-lit);
+  color-scheme: dark;
+}
