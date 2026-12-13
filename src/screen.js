@@ -187,7 +187,8 @@ const lumaCtx = lumaCanvas.getContext('2d', { willReadFrequently: true });
 setInterval(() => {
   if (!S.connected || !video.videoWidth) return;
   let on = prefs.night === 'on';
-  if (prefs.night === 'auto') {
+  // The demo scene is a lit render, so auto night view would only grey it out.
+  if (prefs.night === 'auto' && S.role !== 'demo') {
     try { lumaCtx.drawImage(video, 0, 0, 32, 18); S.night.level = meanLuma(lumaCtx.getImageData(0, 0, 32, 18).data, 1); on = night.update(S.night.level); }
     catch { on = false; }
   }
