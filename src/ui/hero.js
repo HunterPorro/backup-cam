@@ -33,7 +33,8 @@ export function initHero() {
   let lastZone = '', lastText = '';
   function readout({ zone, dist }) {
     if (zone !== lastZone) { sign.dataset.zone = zone; word.textContent = { off: 'Ready', clear: 'Clear', close: 'Close', stop: 'STOP' }[zone]; lastZone = zone; }
-    const text = zone === 'off' || dist == null || dist > 3 ? '–' : `${dist.toFixed(1)} m`;
+    // far away a real sensor shows no number, so neither does this one
+    const text = zone === 'off' || dist == null || dist > 3 ? '' : `${dist.toFixed(1)} m`;
     if (text !== lastText) { distEl.textContent = text; lastText = text; }
   }
 

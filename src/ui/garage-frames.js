@@ -1,7 +1,6 @@
 // The landing page's garage: a Blender render of the car reversing into bay 14
 // (tools/render_garage.py), played back as you scroll. Frames are WebP stills,
-// one per step of scroll progress; between two frames the next one is faded
-// in, so slow scrolling still moves smoothly.
+// one per step of scroll progress, drawn to a canvas.
 //
 // Loading is coarse-to-fine: every 16th frame first, then every 8th, and so
 // on, so a fast scroller sees the car move from the start and the gaps fill in.
@@ -45,12 +44,11 @@ export async function createGarageFrames(canvas, { meta, shape, onReadout }) {
 
   // cover-fit; the renders already frame the car clear of the copy, so only
   // tall screens lean the crop down a little
-  function draw(img, alpha) {
+  function draw(img) {
     const cw = canvas.width, ch = canvas.height;
     const s = Math.max(cw / set.w, ch / set.h);
     const dw = set.w * s, dh = set.h * s;
     const ax = 0.5, ay = shape === 'wide' ? 0.5 : 0.62;
-    ctx.globalAlpha = alpha;
     ctx.drawImage(img, (cw - dw) * ax, (ch - dh) * ay, dw, dh);
   }
 
@@ -59,18 +57,19 @@ export async function createGarageFrames(canvas, { meta, shape, onReadout }) {
     return -1;
   }
 
+  // Frames are shown whole, never blended: the car moves too far between two
+  // renders for a crossfade to read as anything but a double image. The shown
+  // position eases toward the scroll position instead, so a flick of the
+  // wheel still plays through the frames in between.
+  let eased = -1;
   function render() {
-    const pos = progress * (count - 1);
-    const i = Math.floor(pos), f = pos - i;
+    const target = progress * (count - 1);
+    eased = eased < 0 ? target : eased + (target - eased) * 0.35;
+    if (Math.abs(target - eased) < 0.02) eased = target;
+    const i = Math.round(eased);
     const a = frames[i] ? i : nearestLoaded(i, -1) >= 0 ? nearestLoaded(i, -1) : nearestLoaded(i, 1);
-    if (a < 0) return;
-    const b = Math.min(count - 1, i + 1);
-    const key = a + (frames[b] && b !== a ? f : 0);
-    if (key === shown) return;
-    shown = key;
-    draw(frames[a], 1);
-    if (frames[b] && b !== a && f > 0.01) draw(frames[b], f);
-    ctx.globalAlpha = 1;
+    if (a >= 0 && a !== shown) { shown = a; ctx.globalAlpha = 1; draw(frames[a]); }
+    if (eased !== target) schedule();
   }
 
   // the parking sensor reads the distance the render was made with

@@ -92,6 +92,8 @@
   clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c));
   transition: background-color 180ms ease, color 180ms ease, clip-path 260ms var(--ease-out); }
 .sensor-word { font: 760 20px/1 var(--font-display); font-stretch: var(--wide); letter-spacing: .02em; }
+/* far away the sensor shows only its word */
+.sensor-dist:empty { display: none; }
 .sensor-dist { font: 600 26px/1 var(--font-display); font-stretch: 105%; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .sensor-sign[data-zone="off"] .sensor-word { color: var(--chalk-soft); }
 .sensor-sign[data-zone="clear"] { background: #17834c; color: #fff; }
