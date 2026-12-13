@@ -12,7 +12,7 @@ Two phones, one backup camera. An old phone rides on the back of the car as the 
 <p>
   <img src="docs/screenshots/phone-home.png" width="250" alt="Home screen on a phone: the garage render behind the headline and the Camera and Screen choices">
   <img src="docs/screenshots/phone-camera-pairing.png" width="250" alt="Camera phone: the viewfinder above a concrete board with the pairing code on a licence plate and a QR code">
-  <img src="docs/screenshots/phone-screen-live.png" width="250" alt="Screen phone during the simulated drive, with guide lines and the readout shown as a stop sign">
+  <img src="docs/screenshots/phone-screen-live.png" width="250" alt="Screen phone during the simulated drive: the rendered rear-camera view filling the screen, guide lines, a box around the car behind, and a green Clear readout">
 </p>
 
 ## Using it
