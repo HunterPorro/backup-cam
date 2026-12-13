@@ -28,7 +28,7 @@ export function initHero() {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pinned = params.has('stage') ? clamp(Number(params.get('stage'))) : null; // ?stage=0.5 freezes a frame
   const plain = still.matches || !canDraw3d();
-  const note = (state) => { stage.dataset.state = state; if (params.has('debug3d')) stage.setAttribute('aria-description', state); };
+  const note = (state) => { stage.dataset.state = state; if (params.has('debug3d')) document.title = '3D: ' + state; };
   if (plain) { stage.classList.add('is-still'); note(still.matches ? 'still: reduced motion' : 'still: no WebGL 2'); return; }
   note('loading');
 
