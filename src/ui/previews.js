@@ -7,6 +7,8 @@ import { $$ } from './dom.js';
 const frames = $$('.frame[data-w]');
 const visible = new Set();
 let homeShowing = true;
+// with less motion the preview stays a still; "Watch it full screen" still plays it
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 function fit(frame) {
   const w = Number(frame.dataset.w), h = Number(frame.dataset.h);
@@ -19,7 +21,7 @@ function fit(frame) {
 function sync() {
   for (const frame of frames) {
     const iframe = frame.querySelector('iframe');
-    const want = homeShowing && visible.has(frame) && frame.offsetParent !== null;
+    const want = !calm.matches && homeShowing && visible.has(frame) && frame.offsetParent !== null;
     const running = iframe.hasAttribute('src');
     if (want && !running) {
       iframe.addEventListener('load', () => frame.classList.add('loaded'), { once: true });

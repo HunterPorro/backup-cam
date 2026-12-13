@@ -56,6 +56,23 @@ def ease_in_out(x):
     return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
 
 
+def drive_curve(t, start=0.03, end=0.84, accel=0.14, brake=0.36):
+    """How far along its path the car is at scroll t: a short pull-away, an
+    even speed, then a long brake, so every rendered frame moves the car about
+    the same distance instead of bunching the motion into the middle."""
+    u = min(1.0, max(0.0, (t - start) / (end - start)))
+    cruise = 1 - accel - brake
+    total = accel / 2 + cruise + brake / 2
+    if u < accel:
+        d = u * u / (2 * accel)
+    elif u < accel + cruise:
+        d = accel / 2 + (u - accel)
+    else:
+        r = 1 - u
+        d = total - r * r / (2 * brake)
+    return d / total
+
+
 def bezier(p, t):
     u = 1 - t
     return p[0] * u ** 3 + p[1] * 3 * u * u * t + p[2] * 3 * u * t * t + p[3] * t ** 3
@@ -307,7 +324,7 @@ class Car:
 
     def pose(self, t):
         """Pose the car for scroll progress t in [0, 1]."""
-        drive = ease_in_out(smooth(0.08, 0.9, t))
+        drive = drive_curve(t)
         parked = Vector((0.0, WALL_Y - PARK_GAP - self.rear_y, 0))
         start = Vector((4.9, parked.y - 5.9, 0))
         p = [start, start + Vector((-2.9, 0, 0)), parked + Vector((0, -3.3, 0)), parked]
@@ -349,7 +366,7 @@ class Car:
 
         gap = (WALL_Y - (pos.y + self.rear_y * math.cos(yaw))) if drive > 0 else None
         moving = 0 < drive < 1
-        braking = smooth(0.86, 0.97, t)
+        braking = smooth(0.62, 0.84, t)
         if 'Brakelight' in self.lamps:
             self.lamps['Brakelight'].default_value = 2.5 + 22 * braking + 4 * smooth(0.06, 0.12, t)
         if 'Headlight' in self.lamps:
@@ -368,14 +385,14 @@ SHOTS = {
     'wide': [
         (0.00, (10.6, -11.6, 1.0), 0.0, 40, -0.2, 0.04),
         (0.34, (11.2, -10.4, 1.45), 0.0, 36, -0.16, 0.04),
-        (0.68, (8.4, -4.8, 1.9), 0.4, 33, -0.18, 0.03),
-        (1.00, (7.6, -1.5, 2.25), 1.0, 31, -0.17, 0.03),
+        (0.62, (7.0, -2.5, 1.6), 0.4, 33, -0.16, 0.03),
+        (1.00, (8.2, 0.9, 1.8), 1.0, 32, -0.24, 0.05),
     ],
     'tall': [
         (0.00, (9.6, -11.4, 1.1), 0.0, 30, 0.0, 0.14),
         (0.34, (9.6, -9.6, 1.4), 0.0, 30, 0.0, 0.14),
-        (0.68, (7.8, -4.9, 1.85), 0.4, 29, 0.0, 0.13),
-        (1.00, (6.6, -1.4, 2.1), 1.0, 28, 0.0, 0.12),
+        (0.62, (7.0, -3.2, 1.7), 0.4, 29, 0.0, 0.13),
+        (1.00, (8.4, 0.2, 2.0), 1.0, 26, 0.0, 0.12),
     ],
 }
 
@@ -445,6 +462,22 @@ def setup_render(args):
     nt.links.new(bg.outputs['Background'], mix.inputs[1])
     nt.links.new(dark.outputs['Background'], mix.inputs[2])
     nt.links.new(mix.outputs['Shader'], nt.nodes['World Output'].inputs['Surface'])
+
+    # a soft light over bay 14 and a cool rim from behind, so the paint reads
+    # red rather than maroon once the car is under the low ceiling
+    def area(name, loc, rot, size, watts, kelvin_rgb):
+        ld = bpy.data.lights.new(name, 'AREA')
+        ld.shape = 'RECTANGLE'
+        ld.size, ld.size_y = size
+        ld.energy = watts
+        ld.color = kelvin_rgb
+        ob = bpy.data.objects.new(name, ld)
+        ob.location = loc
+        ob.rotation_euler = rot
+        ob.visible_camera = False
+        sc.collection.objects.link(ob)
+    area('Bay light', (0.0, WALL_Y - 2.4, CEIL - 0.06), (0, 0, 0), (2.4, 0.5), 300, (1.0, 0.89, 0.78))
+    area('Rim light', (-3.6, WALL_Y - 0.9, 2.5), (math.radians(62), 0, math.radians(-118)), (1.6, 0.6), 150, (0.78, 0.86, 1.0))
 
     cam_data = bpy.data.cameras.new('Camera')
     cam_data.sensor_width = 36

@@ -145,6 +145,12 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bord
 .diag dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0 0 6px; font-variant-numeric: tabular-nums; }
 .diag dt { color: var(--text-soft); } .diag dd { margin: 0; color: var(--text); }
 
+/* landscape: the readout docks beside the settings button, so nothing sits over
+   the ground just behind the bumper, which is where the eye goes at STOP */
+@media (orientation: landscape) {
+  .pdc { left: auto; right: calc(86px + var(--safe-r)); bottom: calc(14px + var(--safe-b)); transform: none; transform-origin: 100% 100%; }
+}
+
 /* landscape (phone on the dash): sheet becomes a side panel */
 @media (orientation: landscape) and (max-height: 560px) {
   .sheet { left: auto; right: 0; top: 0; bottom: 0; width: min(380px, 60%); max-height: none; border-radius: var(--r-l) 0 0 var(--r-l);
@@ -157,12 +163,12 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bord
 }
 
 .inset { position: absolute; z-index: 2; right: calc(12px + var(--safe-r)); top: calc(50px + var(--safe-t)); width: 112px; height: 63px; border-radius: var(--r-xs); box-shadow: 0 0 0 2px var(--night-2); image-rendering: pixelated; opacity: .85; }
-.tapover { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; padding: var(--sp-6); background: rgb(0 0 0 / .4); animation: fade-in var(--t-med) ease both; }
-.tap-card { display: flex; align-items: center; gap: var(--sp-4); max-width: 340px; padding: var(--sp-4) var(--sp-5) var(--sp-4) var(--sp-4); border-radius: var(--r-m); text-align: left;
+.tapover { position: absolute; z-index: 9; left: 50%; top: calc(var(--safe-t) + 104px); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); animation: fade-in var(--t-med) ease both; }
+.tap-card { display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; text-align: left;
   background: var(--night-2); box-shadow: inset 0 0 0 1px var(--hairline), var(--shadow-float);
   color: var(--ink-soft); font-size: var(--fs-xs); line-height: 1.4; transition: transform var(--t-fast) var(--ease-out); }
-.tap-card b { display: block; color: var(--ink); font: 660 var(--fs-m)/1.25 var(--font-display); }
-.tap-ico { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--night-3); color: var(--sodium); }
+.tap-card b { display: block; color: var(--ink); font: 620 var(--fs-s)/1.25 var(--font-display); }
+.tap-ico { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--night-3); color: var(--sodium); }
 .tapover:active .tap-card { transform: scale(.97); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -179,10 +185,14 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bord
    the status bar and the parking-sensor readout gets the room below it.
    Landscape on the dash keeps the full-screen picture. */
 @media (orientation: portrait) {
-  #stage { inset: auto var(--sp-2); top: calc(var(--safe-t) + 56px); aspect-ratio: 16 / 9; border-radius: var(--r-s); overflow: hidden; background: #000;
+  /* the picture fills everything above the readout, cropped rather than
+     letterboxed, so it can be read from arm's length in a holder */
+  #stage { inset: calc(var(--safe-t) + 56px) var(--sp-2) calc(var(--safe-b) + 186px); border-radius: var(--r-s); overflow: hidden; background: #000;
     box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 60px -30px rgb(0 0 0 / .9); }
-  .demo-banner { top: auto; bottom: calc(var(--safe-b) + 92px); }
-  .pdc { bottom: max(calc(var(--safe-b) + 150px), calc((100% - 56px - var(--safe-t) - (100vw - 16px) * .5625) / 2 - 64px)); transform: translateX(-50%) scale(1.15); transform-origin: 50% 100%; }
+  #remote-video { object-fit: cover; }
+  .demo-banner { top: calc(var(--safe-t) + 68px); }
+  .pdc { bottom: calc(var(--safe-b) + 26px); }
   .inset { top: calc(var(--safe-t) + 66px); right: calc(var(--sp-2) + 10px); }
-  .embed-card #stage { inset: 0; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  .embed-card #stage { inset: 0; border-radius: 0; box-shadow: none; }
+  .embed-card #remote-video { object-fit: contain; }
 }

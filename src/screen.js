@@ -94,6 +94,11 @@ function setup(exit) {
   if (!EMBED) {
     if (unlockAudio()) setWarning({ enabled: true });
     setTimeout(() => { $('#tap-audio').hidden = audioReady(); }, 400);
+    // any tap on the view counts as the gesture browsers want before they beep
+    $('#v-screen').addEventListener('pointerdown', () => {
+      if (audioReady()) return;
+      unlockAudio(); setWarning({ enabled: true }); $('#tap-audio').hidden = true;
+    }, { once: true });
   }
   if (!overlayReady) { initOverlay(video); overlayReady = true; }
   if (!uiReady) { wireUi(); uiReady = true; }
@@ -277,6 +282,8 @@ function renderDiag() {
 
 function openSheet(open) {
   const sheet = $('#sheet');
+  // closing with focus inside would drop it to the page; hand it back to the gear
+  if (!open && sheet.contains(document.activeElement)) $('#gear').focus({ preventScroll: true });
   sheet.classList.toggle('open', open);
   sheet.setAttribute('aria-hidden', !open);
   sheet.inert = !open;

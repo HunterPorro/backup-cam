@@ -26,12 +26,15 @@ export function resize() {
   dpr = Math.min(2, devicePixelRatio || 1);
   canvas.width = Math.round(canvas.clientWidth * dpr);
   canvas.height = Math.round(canvas.clientHeight * dpr);
+  fit = getComputedStyle(video).objectFit || 'contain';
 }
 
-/** Where the picture actually sits inside the element (object-fit: contain). */
+/** Where the picture actually sits inside the element: letterboxed
+    (contain) in landscape, cropped to fill (cover) in portrait. */
+let fit = 'contain';
 function videoRect() {
   const W = canvas.width, H = canvas.height, vw = video.videoWidth || 16, vh = video.videoHeight || 9;
-  const s = Math.min(W / vw, H / vh), w = vw * s, h = vh * s;
+  const s = (fit === 'cover' ? Math.max : Math.min)(W / vw, H / vh), w = vw * s, h = vh * s;
   return { x: (W - w) / 2, y: (H - h) / 2, w, h };
 }
 

@@ -82,6 +82,10 @@
           <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
           Only have one phone? Watch a simulated drive
         </button>
+        <div class="handoff" id="handoff" hidden>
+          <div class="handoff-qr" id="handoff-qr" role="img" aria-label="QR code that opens this page on a phone"></div>
+          <p><b>Open it on both phones</b>Scan with each phone, then choose Camera on one and Screen on the other.</p>
+        </div>
       </div>
 
       <div class="scroll-cue" data-show="0 .06" aria-hidden="true"><span></span>Scroll to park</div>
@@ -94,7 +98,7 @@
 
       <div class="sensor" data-show=".09 .985" aria-hidden="true">
         <div class="sensor-sign" data-zone="off"><span class="sensor-word">Ready</span><span class="sensor-dist"></span></div>
-        <span class="sensor-cap">Rear sensor</span>
+        <span class="sensor-cap">Estimated gap</span>
       </div>
 
       <div class="parked" data-show=".9 1.01">
@@ -128,7 +132,7 @@
     <h2 class="how-title" id="how-title">Two phones, three steps</h2>
     <ol class="how-steps">
       <li><span class="how-n" aria-hidden="true">1</span><h3>Open it on both phones</h3><p>Choose Camera on the one that rides on the back of the car, and Screen on the one you&rsquo;ll look at.</p></li>
-      <li><span class="how-n" aria-hidden="true">2</span><h3>Pair with the plate</h3><p>The Camera shows a six-digit code on a licence plate. Type it on the Screen, or scan its QR code.</p></li>
+      <li><span class="how-n" aria-hidden="true">2</span><h3>Pair with the plate</h3><p>The Camera shows a six-digit code on a licence plate. Type it on the Screen, or scan its QR code. Both phones need a data connection to pair.</p></li>
       <li><span class="how-n" aria-hidden="true">3</span><h3>Back up</h3><p>Video goes straight between the phones. On-device AI watches the picture and beeps faster as you get close.</p></li>
     </ol>
   </section>
@@ -331,7 +335,7 @@
 
   <canvas id="depth-inset" class="inset" width="96" height="54" hidden aria-hidden="true"></canvas>
   <button id="tap-audio" class="tapover" type="button" hidden>
-    <span class="tap-card"><span class="tap-ico" aria-hidden="true"><svg class="i"><use href="#i-volume"/></svg></span><span><b>Turn on warning sounds</b>Browsers need a tap before they can beep.</span></span>
+    <span class="tap-card"><span class="tap-ico" aria-hidden="true"><svg class="i"><use href="#i-volume"/></svg></span><b>Tap anywhere to turn on warning sounds</b></span>
   </button>
 </section>
 

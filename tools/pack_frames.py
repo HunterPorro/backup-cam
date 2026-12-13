@@ -3,6 +3,8 @@ landing page plays (assets/garage/), plus frames.json with the frame count and
 the bumper-to-wall distance each frame was rendered at, for the sensor readout.
 
     python3 tools/pack_frames.py /tmp/wide /tmp/tall
+
+The tall set is optional; without it, phones fall back to the wide frames.
 """
 import json
 import os
@@ -27,15 +29,18 @@ def pack(src, shape, quality):
 
 
 def main():
-    wide, tall = sys.argv[1], sys.argv[2]
+    wide, tall = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else None)
     count = pack(wide, 'wide', 82)
-    assert pack(tall, 'tall', 82) == count, 'wide and tall need the same number of frames'
+    sets = ['wide']
+    if tall:
+        assert pack(tall, 'tall', 82) == count, 'wide and tall need the same number of frames'
+        sets.append('tall')
     gaps = {}
     for line in open(os.path.join(wide, 'readout.tsv')):
         name, _, gap = line.rstrip('\n').split('\t')
         if name[:3].isdigit():
             gaps[int(name)] = round(float(gap), 3) if gap else None
-    meta = {'count': count, 'gaps': [gaps.get(i) for i in range(count)]}
+    meta = {'count': count, 'sets': sets, 'gaps': [gaps.get(i) for i in range(count)]}
     with open(os.path.join(ROOT, 'assets', 'garage', 'frames.json'), 'w') as f:
         json.dump(meta, f, separators=(',', ':'))
 
