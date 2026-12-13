@@ -1,7 +1,7 @@
 // The landing page's opening: a pinned stage that maps scroll position to a
-// 0..1 progress, and hands that to the 3D garage (garage3d.js). The 3D code
-// and its assets only load when the browser can draw them and the visitor
-// hasn't asked for less motion; otherwise the stage stays a still photo.
+// 0..1 progress, and hands that to the garage (garage-frames.js), a Blender
+// render of the car reversing into its bay. Visitors who have asked for less
+// motion get a single still frame instead.
 //
 // Elements inside the stage with data-show="from to" fade in while progress
 // is in that range, so the copy steps along with the car.
@@ -10,11 +10,6 @@ import { $, $$ } from './dom.js';
 import { params } from '../state.js';
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
-
-function canDraw3d() {
-  if (typeof WebGL2RenderingContext === 'undefined') return false;
-  try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
-}
 
 export function initHero() {
   const stage = $('#garage');
@@ -27,9 +22,9 @@ export function initHero() {
   });
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pinned = params.has('stage') ? clamp(Number(params.get('stage'))) : null; // ?stage=0.5 freezes a frame
-  const plain = still.matches || !canDraw3d();
-  const note = (state) => { stage.dataset.state = state; if (params.has('debug3d')) document.title = '3D: ' + state; };
-  if (plain) { stage.classList.add('is-still'); note(still.matches ? 'still: reduced motion' : 'still: no WebGL 2'); return; }
+  const note = (state) => { stage.dataset.state = state; };
+  if (still.matches || typeof canvas?.getContext !== 'function') { stage.classList.add('is-still'); note('still'); return; }
+  stage.classList.add('is-scrolly');
   note('loading');
 
   let garage = null, progress = pinned ?? 0, homeShowing = true, onScreen = true;
@@ -67,22 +62,20 @@ export function initHero() {
   step();
 
   stage.classList.add('is-loading');
-  import('./garage3d.js')
-    .then(({ createGarage }) => createGarage(canvas, {
-      env: params.get('env') || 'warehouse',
-      small: Math.min(window.innerWidth, window.innerHeight) < 600,
-      onReadout: readout,
-    }))
+  const shape = window.innerHeight > window.innerWidth * 1.1 ? 'tall' : 'wide';
+  stage.dataset.shape = shape;
+  Promise.all([import('./garage-frames.js'), fetch('assets/garage/frames.json').then((r) => r.json())])
+    .then(([{ createGarageFrames }, meta]) => createGarageFrames(canvas, { meta, shape, onReadout: readout }))
     .then((g) => {
       garage = g;
-      garage.setProgress(progress, { instant: true });
+      garage.setProgress(progress);
       sync();
       requestAnimationFrame(() => stage.classList.replace('is-loading', 'is-live'));
       note('live');
     })
     .catch((err) => {
-      console.warn('[bcam] 3D garage unavailable:', err);
-      note('still: ' + (err?.message || err));
-      stage.classList.remove('is-loading'); stage.classList.add('is-still');
+      console.warn('[bcam] garage frames unavailable:', err);
+      note('still');
+      stage.classList.remove('is-loading', 'is-scrolly'); stage.classList.add('is-still');
     });
 }

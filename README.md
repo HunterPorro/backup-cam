@@ -7,10 +7,10 @@ Two phones, one backup camera. An old phone rides on the back of the car as the 
 **Curious about the Camera side?** Preview it with a simulated feed: https://hunterporro.github.io/backup-cam/?demo=camera
 
 <p>
-  <img src="docs/screenshots/desktop-landing.png" alt="The landing page: a car reversing into bay 14, with the warning sign turning into a stop sign as it reaches the kerb">
+  <img src="docs/screenshots/desktop-landing.png" alt="The landing page: a rendered red concept car parked in bay 14 of a night-time garage, with the opening headline beside it">
 </p>
 <p>
-  <img src="docs/screenshots/phone-home.png" width="250" alt="Home screen on a phone: the headline and a two-way sign to choose Camera or Screen">
+  <img src="docs/screenshots/phone-home.png" width="250" alt="Home screen on a phone: the garage render behind the headline and the Camera and Screen choices">
   <img src="docs/screenshots/phone-camera-pairing.png" width="250" alt="Camera phone: the viewfinder above a concrete board with the pairing code on a licence plate and a QR code">
   <img src="docs/screenshots/phone-screen-live.png" width="250" alt="Screen phone during the simulated drive, with guide lines and the readout shown as a stop sign">
 </p>
@@ -93,7 +93,7 @@ Phones only allow the camera on HTTPS or localhost, so to try it on a phone, ser
 
 `tests/e2e/` holds browser tests that drive headless Chrome with a fake camera: `ai.mjs` checks the warning zones, `signaling.mjs` checks pairing through the broker, and `two-phones.mjs` streams video between two browsers (it needs a network that allows WebRTC over UDP). They use `puppeteer-core` with a local Chrome, set by `CHROME=/path/to/chrome`.
 
-The landing page's bay 14 animation is pure CSS. Its keyframes live in `styles/bay-keyframes.css`, generated from one timeline by `python3 tools/gen_bay.py`, so the car, the sensor arcs and the distance sign stay in step without any per-frame script. Edit the timeline there and regenerate rather than editing the CSS by hand.
+The landing page's garage is a Blender render. `tools/render_garage.py` builds the scene (a night-time parking garage around the CarConcept model, lit by its strip lights and a Poly Haven HDRI) and renders the car reversing into bay 14 with Cycles, one frame per step of scroll progress, for a wide and a tall framing. `tools/pack_frames.py` turns those into the WebP frames in `assets/garage/` and writes `frames.json`, which also holds the bumper-to-wall distance of each frame so the sensor readout matches the picture. `src/ui/garage-frames.js` plays them back as you scroll. See the header of `render_garage.py` for the commands; a full render of both framings takes about an hour and a half on a four-core CPU.
 
 CI runs `npm test` and `npm run check` on every push.
 
@@ -104,4 +104,7 @@ CI runs `npm test` and `npm run check` on every push.
 - [TensorFlow.js](https://www.tensorflow.org/js) and COCO-SSD (Apache-2.0)
 - [transformers.js](https://github.com/huggingface/transformers.js) (Apache-2.0)
 - [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) small (Apache-2.0)
-- [Barlow](https://github.com/jpt/barlow) typeface (SIL Open Font License, see `assets/fonts/OFL.txt`)
+- [Archivo](https://github.com/Omnibus-Type/Archivo) typeface by Omnibus-Type (SIL Open Font License, see `assets/fonts/OFL.txt`)
+- [CarConcept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) © 2024 Darmstadt Graphics Group GmbH, model and textures by Eric Chadwick, based on a CC0 model by Unity Fan, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: the colour variants and the brand logos were removed and the textures resized; it appears in the rendered garage frames.
+- Lighting HDRI from [Poly Haven](https://polyhaven.com) (CC0), via [@pmndrs/assets](https://github.com/pmndrs/assets)
+- Garage frames rendered with [Blender](https://www.blender.org) Cycles
