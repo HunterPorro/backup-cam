@@ -148,7 +148,7 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bord
 /* landscape: the readout docks beside the settings button, so nothing sits over
    the ground just behind the bumper, which is where the eye goes at STOP */
 @media (orientation: landscape) {
-  .pdc { left: auto; right: calc(86px + var(--safe-r)); bottom: calc(14px + var(--safe-b)); transform: none; transform-origin: 100% 100%; }
+  .pdc { left: auto; right: calc(86px + var(--safe-r)); bottom: calc(14px + var(--safe-b)); transform: scale(.8); transform-origin: 100% 100%; }
 }
 
 /* landscape (phone on the dash): sheet becomes a side panel */
