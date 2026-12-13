@@ -31,7 +31,7 @@
 .stage.is-live .stage-still { opacity: 0; }
 /* keeps the type readable over the scene without boxing it in */
 .stage-shade { pointer-events: none; background:
-  linear-gradient(180deg, rgb(27 31 37 / .75), rgb(27 31 37 / 0) 22%),
+  linear-gradient(180deg, rgb(27 31 37 / .9), rgb(27 31 37 / .72) 34%, rgb(27 31 37 / 0) 60%),
   linear-gradient(0deg, rgb(27 31 37 / .9), rgb(27 31 37 / 0) 40%); }
 
 /* everything that steps along with the scroll */
