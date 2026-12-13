@@ -1,62 +1,69 @@
 /* Backup Cam design tokens.
-   The app borrows its look from the place it's used: a parking garage.
-   Pages you set up on are poured concrete with painted floor lines and
-   square-cornered signs; the live camera views are black, because they're
-   watched in a car. Type is Barlow, which was drawn from California highway
-   signs and licence plates. */
+   The app is used in a car, usually in a garage, often at night, so the whole
+   thing lives in that light: graphite like a parking deck after hours, warm
+   white like painted lines, and the three colours of a parking sensor (green,
+   sodium amber, red) kept for what they mean. Type is Archivo, one variable
+   family: stretched wide for headlines and readouts, normal width for reading. */
 
-@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(../assets/fonts/barlow-latin-400-normal.woff2) format('woff2'); }
-@font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(../assets/fonts/barlow-latin-500-normal.woff2) format('woff2'); }
-@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(../assets/fonts/barlow-latin-600-normal.woff2) format('woff2'); }
-@font-face { font-family: Barlow; font-weight: 700; font-display: swap; src: url(../assets/fonts/barlow-latin-700-normal.woff2) format('woff2'); }
-@font-face { font-family: 'Barlow Semi Condensed'; font-weight: 600; font-display: swap; src: url(../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2) format('woff2'); }
-@font-face { font-family: 'Barlow Semi Condensed'; font-weight: 700; font-display: swap; src: url(../assets/fonts/barlow-semi-condensed-latin-700-normal.woff2) format('woff2'); }
-@font-face { font-family: 'Barlow Semi Condensed'; font-weight: 800; font-display: swap; src: url(../assets/fonts/barlow-semi-condensed-latin-800-normal.woff2) format('woff2'); }
+@font-face {
+  font-family: 'Archivo Variable'; font-style: normal; font-display: swap;
+  font-weight: 100 900; font-stretch: 62% 125%;
+  src: url(../assets/fonts/archivo-latin-wdth-normal.woff2) format('woff2-variations'), url(../assets/fonts/archivo-latin-wdth-normal.woff2) format('woff2');
+}
 
 :root {
-  /* concrete and paint */
-  --concrete: #cdcac3;       /* the floor: the page on setup screens */
-  --concrete-hi: #dcd9d3;    /* a lighter pour, for panels on the floor */
-  --concrete-lo: #b6b2aa;    /* seams and kerbs */
-  --ink: #202327;            /* stencil ink on concrete */
-  --ink-soft: #50535a;
-  --asphalt: #25272b;        /* the dark stretch of road */
-  --asphalt-2: #303237;
-  --asphalt-3: #3d4046;
-  --paint: #ffc21f;          /* floor-line yellow */
-  --paint-ink: #202327;
-  --brake: #d8382a;          /* stop-sign red */
-  --go: #1e8c52;             /* green on concrete */
-  --go-lit: #45d283;         /* green on black */
-  --plate: #f4f3ee;
-  --plate-ink: #1d3a7a;
-  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(60% 45% at 18% 12%, rgb(255 255 255 / .16), transparent),
-    radial-gradient(50% 40% at 85% 70%, rgb(60 56 50 / .07), transparent);
+  /* the deck */
+  --night: #1b1f25;          /* page */
+  --night-2: #232830;        /* raised panels */
+  --night-3: #2e343d;        /* controls */
+  --night-4: #3a414b;        /* control hover */
+  --chalk: #eeece6;          /* painted-line white: text and the primary button */
+  --chalk-soft: #a9adb4;
+  --chalk-faint: #737983;
+  /* the sensor */
+  --go: #3fcf86;
+  --sodium: #f6b642;
+  --stop: #ff5a46;
 
-  /* roles: setup screens are light, live views override to dark below */
-  --bg: var(--concrete);
-  --surface: var(--concrete-hi);
-  --raised: var(--asphalt);
-  --control: var(--asphalt-2);
-  --text: var(--ink);
-  --text-soft: var(--ink-soft);
-  --text-faint: #7d7f84;
-  --hairline: rgb(32 35 39 / .14);
-  --stroke: rgb(32 35 39 / .2);
+  /* older names, kept so every screen speaks the same palette */
+  --paint: var(--sodium);
+  --paint-ink: #1b1f25;
+  --brake: #e8402f;
+  --go-lit: var(--go);
+  --ink: var(--chalk);
+  --ink-soft: var(--chalk-soft);
+  --asphalt: var(--night-2);
+  --asphalt-2: var(--night-3);
+  --asphalt-3: var(--night-4);
+  --concrete: var(--night);
+  --concrete-hi: var(--night-2);
+  --plate: #f1efe8;
+  --plate-ink: #1d2a44;
+  --texture: none;
 
-  /* type: Barlow Semi Condensed for anything read at a glance, Barlow for reading */
-  --font-body: Barlow, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Barlow Semi Condensed', Barlow, system-ui, sans-serif;
-  --fs-xs: 13px; --fs-s: 15px; --fs-m: 17px; --fs-l: 21px; --fs-xl: 30px; --fs-xxl: clamp(46px, 12vw, 104px); --fs-plate: 56px;
+  --bg: var(--night);
+  --surface: var(--night-2);
+  --raised: var(--night-3);
+  --control: var(--night-3);
+  --text: var(--chalk);
+  --text-soft: var(--chalk-soft);
+  --text-faint: var(--chalk-faint);
+  --hairline: rgb(238 236 230 / .09);
+  --stroke: rgb(238 236 230 / .16);
+
+  /* type: one family, two widths */
+  --font-body: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  --wide: 118%;              /* font-stretch for headlines and readouts */
+  --fs-xs: 13px; --fs-s: 15px; --fs-m: 17px; --fs-l: 21px; --fs-xl: 28px; --fs-xxl: clamp(44px, 11vw, 112px); --fs-plate: 54px;
 
   /* space: 4px grid */
-  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px; --sp-24: 96px;
 
-  /* shape: signs are cut from flat sheet, so corners stay small and square */
-  --r-xs: 3px; --r-s: 6px; --r-m: 8px; --r-l: 12px; --r-xl: 16px; --r-pill: 999px;
-  --sign-edge: inset 0 0 0 1px rgb(0 0 0 / .14), inset 0 1px 0 rgb(255 255 255 / .28);
-  --shadow-float: 0 1px 0 rgb(0 0 0 / .2), 0 16px 36px -18px rgb(0 0 0 / .7);
+  /* shape: soft, like moulded trim, never pill-round except for status chips */
+  --r-xs: 4px; --r-s: 10px; --r-m: 14px; --r-l: 20px; --r-xl: 28px; --r-pill: 999px;
+  --sign-edge: inset 0 0 0 1px rgb(255 255 255 / .06), inset 0 1px 0 rgb(255 255 255 / .08);
+  --shadow-float: 0 1px 2px rgb(0 0 0 / .3), 0 18px 40px -16px rgb(0 0 0 / .7);
 
   /* motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -69,20 +76,14 @@
   --safe-l: env(safe-area-inset-left, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 /* Camera and Screen are black: they're live video, watched in a car. */
 .dark {
   --bg: #000;
-  --surface: var(--asphalt);
-  --raised: var(--asphalt-2);
-  --control: var(--asphalt-3);
-  --text: #f1f1ec;
-  --text-soft: #a9abae;
-  --text-faint: #75787d;
-  --hairline: rgb(255 255 255 / .1);
-  --stroke: rgb(255 255 255 / .14);
-  --go: var(--go-lit);
+  --surface: var(--night-2);
+  --raised: var(--night-3);
+  --control: var(--night-3);
   color-scheme: dark;
 }

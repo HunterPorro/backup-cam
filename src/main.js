@@ -7,12 +7,12 @@
 //   ?loopback=1    test mode: this phone's camera runs through the Screen pipeline
 
 import { S, params, log } from './state.js';
-import { $, show } from './ui/dom.js';
+import { $, $$, show } from './ui/dom.js';
 import { codeFromHash } from './core/pairing.js';
 import { unlockAudio } from './ui/audio.js';
 import { initJoin, openJoin } from './ui/join.js';
 import { initPreviews } from './ui/previews.js';
-import { initBay } from './ui/bay.js';
+import { initHero } from './ui/hero.js';
 import { startCamera, startCameraPreview, onCameraStop } from './camera.js';
 import { startScreen, startLoopback, startDemo } from './screen.js';
 
@@ -25,11 +25,15 @@ const playDemo = () => { unlockAudio(); startDemo({ exit: afterScreen }); };
 
 initJoin((code) => { unlockAudio(); startScreen(code, { exit: afterScreen }); });
 
-$('#btn-camera').addEventListener('click', () => startCamera());
-$('#btn-screen').addEventListener('click', () => {
+const pickCamera = () => startCamera();
+const pickScreen = () => {
   if (params.get('loopback')) { unlockAudio(); startLoopback({ exit: afterScreen }); return; }
   show('v-join'); openJoin();
-});
+};
+$('#btn-camera').addEventListener('click', pickCamera);
+$('#btn-screen').addEventListener('click', pickScreen);
+// the same two choices again where the scroll story ends
+for (const b of $$('[data-role]')) b.addEventListener('click', b.dataset.role === 'camera' ? pickCamera : pickScreen);
 $('#btn-demo').addEventListener('click', playDemo);
 $('#btn-preview').addEventListener('click', playDemo);
 $('#join-back').addEventListener('click', goHome);
@@ -42,7 +46,7 @@ function route() {
   if (params.has('demo')) { startDemo({ exit: afterScreen }); return; }
   show('v-home');
 }
-if (!EMBED) { initPreviews(); initBay(); }
+if (!EMBED) { initPreviews(); initHero(); }
 route();
 
 // Offline shell + cached models after the first visit. Pairing still needs a

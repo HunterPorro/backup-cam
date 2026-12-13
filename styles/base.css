@@ -1,9 +1,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
-  background-color: var(--concrete); background-image: var(--texture);
+  background-color: var(--night);
   color: var(--text);
-  font: 500 var(--fs-m)/1.45 var(--font-body);
+  font: 420 var(--fs-m)/1.5 var(--font-body);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
@@ -19,8 +19,7 @@ svg { display: block; }
 .i { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 [hidden] { display: none !important; }
 
-:focus-visible { outline: 3px solid var(--plate-ink); outline-offset: 3px; border-radius: var(--r-xs); }
-.dark :focus-visible { outline-color: var(--paint); }
+:focus-visible { outline: 2px solid var(--sodium); outline-offset: 3px; border-radius: var(--r-xs); }
 
 .view { display: none; min-height: 100%; }
 .view.active { display: flex; }
@@ -33,24 +32,24 @@ html.deep-link:not([data-view]) #v-home { display: none; }
 
 .fine { color: var(--text-soft); font-size: var(--fs-xs); line-height: 1.4; }
 
-/* ---------- buttons: flat sign plates, not pills ---------- */
+/* ---------- buttons: moulded, quiet, one bright primary ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 48px; padding: 0 18px; border-radius: var(--r-s);
-  font: 700 var(--fs-m)/1 var(--font-display); letter-spacing: .01em;
+  min-height: 48px; padding: 0 20px; border-radius: var(--r-s);
+  font: 640 var(--fs-m)/1 var(--font-display); font-stretch: 108%; letter-spacing: 0;
   transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 .btn:active:not(:disabled) { transform: scale(.97); }
 .btn:disabled { cursor: default; }
-.btn-primary { background: var(--paint); color: var(--paint-ink); box-shadow: var(--sign-edge), 0 2px 0 rgb(0 0 0 / .18); }
+.btn-primary { background: var(--chalk); color: var(--night); box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 10px 24px -12px rgb(0 0 0 / .8); }
 .btn-primary:disabled { background: transparent; color: var(--text-faint); box-shadow: inset 0 0 0 2px currentColor; }
 .btn-quiet { background: var(--control); color: var(--text); box-shadow: inset 0 0 0 1px var(--stroke); }
-.btn-danger { background: var(--brake); color: #fff; box-shadow: var(--sign-edge); }
+.btn-danger { background: var(--brake); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .2); }
 .btn-wide { width: 100%; min-height: 58px; font-size: var(--fs-l); }
 .btn-small { min-height: 38px; padding: 0 14px; font-size: var(--fs-s); }
 @media (hover: hover) and (pointer: fine) {
-  .btn-quiet:hover { background: var(--asphalt-3); }
-  .btn-primary:hover:not(:disabled) { background: #ffcc45; }
+  .btn-quiet:hover { background: var(--night-4); }
+  .btn-primary:hover:not(:disabled) { background: #fff; }
 }
 
 /* ---------- licence plate ---------- */
@@ -70,9 +69,9 @@ html.deep-link:not([data-view]) #v-home { display: none; }
     radial-gradient(circle at 83% 17%, rgb(29 58 122 / .32) 0 3px, transparent 3.5px),
     linear-gradient(180deg, #fbfaf6, var(--plate));
 }
-.plate-state { font: 700 12px/1.2 var(--font-display); letter-spacing: .32em; padding-top: 4px; color: var(--brake); }
+.plate-state { font: 700 12px/1.2 var(--font-display); font-stretch: 125%; letter-spacing: .28em; padding-top: 4px; color: var(--brake); }
 .plate-code {
-  font: 800 var(--fs-plate)/1 var(--font-display); letter-spacing: .04em;
+  font: 780 var(--fs-plate)/1 var(--font-display); font-stretch: 112%; letter-spacing: .03em;
   font-variant-numeric: tabular-nums; white-space: pre;
   text-shadow: 0 1px 0 #fff, 0 -1px 0 rgb(0 0 0 / .18);
 }
@@ -82,7 +81,7 @@ html.deep-link:not([data-view]) #v-home { display: none; }
 .toast {
   position: fixed; left: 50%; bottom: calc(24px + var(--safe-b)); z-index: 50;
   max-width: min(420px, calc(100% - 32px)); padding: 12px 16px; border-radius: var(--r-s);
-  background: var(--asphalt); color: #f1f1ec; font-size: var(--fs-s); font-weight: 600; box-shadow: var(--shadow-float);
+  background: var(--night-3); color: var(--chalk); font-size: var(--fs-s); font-weight: 560; box-shadow: inset 0 0 0 1px var(--hairline), var(--shadow-float);
   opacity: 0; transform: translate(-50%, 8px); pointer-events: none;
   transition: opacity var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out);
 }
