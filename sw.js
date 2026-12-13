@@ -1,6 +1,6 @@
 // Service worker: the app shell and the vendored models are cached after the
 // first visit, so the next launch in the car is instant. Bump VERSION on release.
-const VERSION = 'bcam-v4.0.0';
+const VERSION = 'bcam-v4.1.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'assets/icon.svg', 'assets/favicon-32.png', 'icon-192.png', 'assets/fonts/archivo-latin-wdth-normal.woff2',
   'styles/tokens.css', 'styles/base.css', 'styles/home.css', 'styles/camera.css', 'styles/join.css', 'styles/screen.css',
