@@ -43,13 +43,13 @@ export async function createGarageFrames(canvas, { meta, shape, onReadout }) {
     if (w && h && (canvas.width !== w || canvas.height !== h)) { canvas.width = w; canvas.height = h; shown = -1; }
   }
 
-  // cover-fit, anchored so the car stays on screen: right of centre on wide
-  // screens, lower half on tall ones
+  // cover-fit; the renders already frame the car clear of the copy, so only
+  // tall screens lean the crop down a little
   function draw(img, alpha) {
     const cw = canvas.width, ch = canvas.height;
     const s = Math.max(cw / set.w, ch / set.h);
     const dw = set.w * s, dh = set.h * s;
-    const ax = shape === 'wide' ? 0.7 : 0.5, ay = shape === 'wide' ? 0.5 : 0.62;
+    const ax = 0.5, ay = shape === 'wide' ? 0.5 : 0.62;
     ctx.globalAlpha = alpha;
     ctx.drawImage(img, (cw - dw) * ax, (ch - dh) * ay, dw, dh);
   }
