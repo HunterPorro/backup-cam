@@ -39,6 +39,7 @@ export function createDemoScene() {
     meta = m;
     m.forEach((_, i) => {
       const img = new Image();
+      img.crossOrigin = 'anonymous'; // keeps the canvas streamable if a CDN serves the frames
       img.onload = () => { frames[i] = img; };
       img.src = new URL(`rear/${String(i).padStart(3, '0')}.webp`, BASE).href;
     });
