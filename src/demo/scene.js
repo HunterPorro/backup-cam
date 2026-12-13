@@ -73,9 +73,24 @@ export function createDemoScene() {
       const [a, b, f] = locate(d);
       const shown = frames[a] ? a : nearest(a);
       if (shown >= 0) {
-        ctx.drawImage(frames[shown], 0, 0, W, H);
-        if (shown === a && b !== a && frames[b] && f > 0.01) { ctx.globalAlpha = f; ctx.drawImage(frames[b], 0, 0, W, H); ctx.globalAlpha = 1; }
         const ba = meta[a].box, bb = meta[b].box;
+        if (shown === a && b !== a && frames[b] && f > 0.01 && ba && bb) {
+          // Between two renders, zoom each one toward the other about the
+          // parked car before blending, so the car grows smoothly instead of
+          // showing as two cars at once.
+          const s = bb[2] / ba[2];
+          const ca = [(ba[0] + ba[2] / 2) * W, (ba[1] + ba[3] / 2) * H], cb = [(bb[0] + bb[2] / 2) * W, (bb[1] + bb[3] / 2) * H];
+          const cf = [ca[0] + (cb[0] - ca[0]) * f, ca[1] + (cb[1] - ca[1]) * f];
+          const ka = s ** f, kb = s ** (f - 1);
+          ctx.setTransform(ka, 0, 0, ka, cf[0] - ka * ca[0], cf[1] - ka * ca[1]);
+          ctx.drawImage(frames[a], 0, 0, W, H);
+          ctx.globalAlpha = f;
+          ctx.setTransform(kb, 0, 0, kb, cf[0] - kb * cb[0], cf[1] - kb * cb[1]);
+          ctx.drawImage(frames[b], 0, 0, W, H);
+          ctx.globalAlpha = 1; ctx.setTransform(1, 0, 0, 1, 0, 0);
+        } else {
+          ctx.drawImage(frames[shown], 0, 0, W, H);
+        }
         if (ba && bb) box = { x: ba[0] + (bb[0] - ba[0]) * f, y: ba[1] + (bb[1] - ba[1]) * f, w: ba[2] + (bb[2] - ba[2]) * f, h: ba[3] + (bb[3] - ba[3]) * f };
       }
     }
