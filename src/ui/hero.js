@@ -28,7 +28,9 @@ export function initHero() {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pinned = params.has('stage') ? clamp(Number(params.get('stage'))) : null; // ?stage=0.5 freezes a frame
   const plain = still.matches || !canDraw3d();
-  if (plain) { stage.classList.add('is-still'); return; }
+  const note = (state) => { stage.dataset.state = state; if (params.has('debug3d')) stage.setAttribute('aria-description', state); };
+  if (plain) { stage.classList.add('is-still'); note(still.matches ? 'still: reduced motion' : 'still: no WebGL 2'); return; }
+  note('loading');
 
   let garage = null, progress = pinned ?? 0, homeShowing = true, onScreen = true;
 
@@ -76,9 +78,11 @@ export function initHero() {
       garage.setProgress(progress, { instant: true });
       sync();
       requestAnimationFrame(() => stage.classList.replace('is-loading', 'is-live'));
+      note('live');
     })
     .catch((err) => {
       console.warn('[bcam] 3D garage unavailable:', err);
+      note('still: ' + (err?.message || err));
       stage.classList.remove('is-loading'); stage.classList.add('is-still');
     });
 }
