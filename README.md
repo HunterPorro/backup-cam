@@ -69,7 +69,7 @@ src/
   net/        ScreenLink (connect, retry, heartbeat) and getStats parsing
   ai/         lazy model loading, detection and depth loops, depth worker
   ui/         DOM helpers, the plate input, overlay canvas, audio, wake lock
-  demo/       the simulated garage, drawn on a canvas and streamed like a camera
+  demo/       the simulated rear camera: rendered frames, streamed like a camera
   camera.js   the Camera phone
   screen.js   the Screen phone
   main.js     routing between home, camera, join, screen and demo
@@ -93,7 +93,9 @@ Phones only allow the camera on HTTPS or localhost, so to try it on a phone, ser
 
 `tests/e2e/` holds browser tests that drive headless Chrome with a fake camera: `ai.mjs` checks the warning zones, `signaling.mjs` checks pairing through the broker, and `two-phones.mjs` streams video between two browsers (it needs a network that allows WebRTC over UDP). They use `puppeteer-core` with a local Chrome, set by `CHROME=/path/to/chrome`.
 
-The landing page's garage is a Blender render. `tools/render_garage.py` builds the scene (a night-time parking garage around the CarConcept model, lit by its strip lights and a Poly Haven HDRI) and renders the car reversing into bay 14 with Cycles, one frame per step of scroll progress, for a wide and a tall framing. `tools/pack_frames.py` turns those into the WebP frames in `assets/garage/` and writes `frames.json`, which also holds the bumper-to-wall distance of each frame so the sensor readout matches the picture. `src/ui/garage-frames.js` plays them back as you scroll. See the header of `render_garage.py` for the commands; a full render of both framings takes about an hour and a half on a four-core CPU.
+The landing page's garage is a Blender render. `tools/render_garage.py` builds the scene (a night-time parking garage around the CarConcept model, lit by its strip lights and a Poly Haven HDRI) and renders the car reversing into bay 14 with Cycles, one frame per step of scroll progress, for a wide and a tall framing. `tools/pack_frames.py` turns those into the WebP frames in `assets/garage/` and writes `frames.json`, which also holds the bumper-to-wall distance of each frame so the sensor readout matches the picture. `src/ui/garage-frames.js` plays them back as you scroll. See the header of `render_garage.py` for the commands; a full render of both framings takes about two hours on a four-core CPU.
+
+The demo's simulated camera comes from the same scene. `tools/render_rearcam.py` renders the view from the back of the car as it reverses towards a second, parked CarConcept, one frame per distance, and records the parked car's outline in each frame; `tools/pack_rearcam.py` writes them to `assets/demo/`. `src/demo/scene.js` shows the frame for its scripted distance and hands the outline to the Screen as if the AI had found it.
 
 CI runs `npm test` and `npm run check` on every push.
 

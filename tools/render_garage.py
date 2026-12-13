@@ -8,14 +8,19 @@ the car is parked.
 Needs Blender 4.2+ or the `bpy` module from PyPI:
 
     python -m venv .bvenv && .bvenv/bin/pip install bpy fonttools brotli
-    .bvenv/bin/python tools/render_garage.py --shot wide --frames 96 --out /tmp/wide
-    .bvenv/bin/python tools/render_garage.py --shot tall --frames 96 --out /tmp/tall
+    .bvenv/bin/python tools/render_garage.py --shot wide --frames 64 --samples 32 --scale 0.9 \
+        --car CarConcept-plain.glb --font archivo-bold-wide.ttf --out /tmp/wide
+    .bvenv/bin/python tools/render_garage.py --shot tall --frames 64 --samples 32 --scale 0.8 \
+        --car CarConcept-plain.glb --font archivo-bold-wide.ttf --out /tmp/tall
 
 then tools/pack_frames.py turns the PNGs into the WebP frames in
 assets/garage/.  --only 0.5 renders a single frame for checking a look.
 
-Inputs: assets/3d/concept-car.glb (CarConcept, CC BY 4.0, see README) and
-assets/3d/env-warehouse.exr (Poly Haven, CC0).  The garage itself (floor,
+Inputs: the CarConcept model (CC BY 4.0, see README) as a plain .glb, since
+Blender's importer can't read the meshopt-compressed copy in assets/3d (an
+uncompressed copy of it, made with gltf-transform and no meshopt step), Archivo as a static TTF for the painted
+bay numbers (`fonttools varLib.instancer` on assets/fonts, wght=700 wdth=112),
+and assets/3d/env-warehouse.exr (Poly Haven, CC0).  The garage itself (floor,
 walls, pillars, lights) is modelled here; its materials are Blender
 procedurals, so there are no texture files to credit.
 """

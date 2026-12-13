@@ -28,8 +28,8 @@ def pack(src, shape, quality):
 
 def main():
     wide, tall = sys.argv[1], sys.argv[2]
-    count = pack(wide, 'wide', 72)
-    assert pack(tall, 'tall', 72) == count, 'wide and tall need the same number of frames'
+    count = pack(wide, 'wide', 82)
+    assert pack(tall, 'tall', 82) == count, 'wide and tall need the same number of frames'
     gaps = {}
     for line in open(os.path.join(wide, 'readout.tsv')):
         name, _, gap = line.rstrip('\n').split('\t')

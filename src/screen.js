@@ -75,11 +75,11 @@ export function startDemo({ exit } = {}) {
   setLinkChip({ bars: 4, label: 'Simulated', tone: 'good' });
   clearInterval(demoTimer);
   demoTimer = setInterval(() => {
-    // the simulated cone goes through the same scoring as a real detection
+    // the parked car in the simulated feed goes through the same scoring as a real detection
     const { box } = demo.reading();
     if (!box) return;
     const cal = prefs.mirror ? { ...prefs.calibration, center: 1 - prefs.calibration.center } : prefs.calibration;
-    const r = scoreObjects([{ class: 'cone', score: 1, bbox: [box.x, box.y, box.w, box.h] }], 1, 1, { sensitivity: prefs.sens, cal });
+    const r = scoreObjects([{ class: 'car', score: 1, bbox: [box.x, box.y, box.w, box.h] }], 1, 1, { sensitivity: prefs.sens, cal });
     S.ai.objects = r.objects; S.ai.objScore = r.best;
     applyScore(r.best);
   }, 80);
